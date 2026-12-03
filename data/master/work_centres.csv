@@ -1,0 +1,7 @@
+work_centre,work_centre_name,wc_type,nominal_units_per_min,oee,batch_size_kg,hours_per_batch,setup_hours_per_order,hours_per_week
+MV-1,Oil blending vessel,Vessel,,,2000.0,5.0,0.0,96.0
+MV-2,Liquid mixing vessel,Vessel,,,3000.0,7.0,0.0,96.0
+PM-1,Paste mixer,Vessel,,,1500.0,7.0,0.0,96.0
+F1,Bottle filling line - oils,Line,60.0,0.7,,,1.5,96.0
+F2,Bottle filling line - liquids (semi-auto),Line,26.0,0.65,,,2.0,96.0
+F3,Tube filling line,Line,45.0,0.72,,,1.5,96.0

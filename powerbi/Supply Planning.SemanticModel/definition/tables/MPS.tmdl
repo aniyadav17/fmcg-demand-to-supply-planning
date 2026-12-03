@@ -1,0 +1,131 @@
+/// Master production schedule: finished good x week.
+table MPS
+	lineageTag: 088973ce-ad29-4577-87b0-a78123029013
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: a9b566bd-3de9-421f-b2a2-9038a4691bae
+		summarizeBy: none
+		sourceColumn: item code
+
+	column week
+		dataType: int64
+		isHidden
+		lineageTag: 85ace468-de59-412c-8f1a-38983ebeeaf1
+		summarizeBy: none
+		sourceColumn: week
+
+	column 'week start'
+		dataType: dateTime
+		isHidden
+		formatString: dd-MMM-yyyy
+		lineageTag: d1aa2eec-99cc-49bc-855a-4ca646b54813
+		summarizeBy: none
+		sourceColumn: week start
+
+	column fence
+		dataType: string
+		lineageTag: 4b5e659a-8e7e-45d7-bbfc-a7ad11515794
+		summarizeBy: none
+		sourceColumn: fence
+
+	column 'forecast qty'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 68b2cc0f-7d9a-4a2c-86d8-5448181d5488
+		summarizeBy: sum
+		sourceColumn: forecast qty
+
+	column 'customer orders'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 20dc6dbf-7e94-4b2e-a577-7817b9a625be
+		summarizeBy: sum
+		sourceColumn: customer orders
+
+	column 'demand qty'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 74325848-b71f-4103-b85b-1ee877a0c3a1
+		summarizeBy: sum
+		sourceColumn: demand qty
+
+	column 'scheduled receipt'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: d44e3437-0c5e-4663-add2-4d5b66bc765f
+		summarizeBy: sum
+		sourceColumn: scheduled receipt
+
+	column 'projected before mps'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 34210ba8-8a0f-4e66-831c-562e6a6bed6c
+		summarizeBy: sum
+		sourceColumn: projected before mps
+
+	column 'mps receipt'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 0c13e3b6-834f-4eb0-8699-6f10108a41ad
+		summarizeBy: sum
+		sourceColumn: mps receipt
+
+	column 'projected available'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 6c86528b-0d85-46cb-a397-2aedd8c6843e
+		summarizeBy: sum
+		sourceColumn: projected available
+
+	column 'safety stock'
+		dataType: int64
+		lineageTag: 5d297505-ea78-42a0-bfe2-6cfcf8a63693
+		summarizeBy: none
+		sourceColumn: safety stock
+
+	column 'below safety stock'
+		dataType: boolean
+		lineageTag: db123439-aa1e-4c27-9bc8-e520cf26c2c3
+		summarizeBy: none
+		sourceColumn: below safety stock
+
+	column 'stock out'
+		dataType: boolean
+		lineageTag: 2e80619c-9e2d-427e-a0a9-7dfa9b157c1d
+		summarizeBy: none
+		sourceColumn: stock out
+
+	column 'mps release'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: dc91c71d-6a9d-41af-85d8-430ea00ffa1a
+		summarizeBy: sum
+		sourceColumn: mps release
+
+	column atp
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 402c54ec-b8ca-4333-84a6-18a82e4ff78b
+		summarizeBy: sum
+		sourceColumn: atp
+
+	column 'mps value'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 573a580e-898c-4494-8f62-7ee5a5895a31
+		summarizeBy: sum
+		sourceColumn: mps value
+
+	partition MPS = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_mps.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Blanks = Table.ReplaceValue(Renamed, "", null, Replacer.ReplaceValue, {"atp"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"item code", type text}, {"week", Int64.Type}, {"week start", type date}, {"fence", type text}, {"forecast qty", type number}, {"customer orders", type number}, {"demand qty", type number}, {"scheduled receipt", type number}, {"projected before mps", type number}, {"mps receipt", type number}, {"projected available", type number}, {"safety stock", Int64.Type}, {"below safety stock", type logical}, {"stock out", type logical}, {"mps release", type number}, {"atp", type number}, {"mps value", type number}}, "en-US")
+				in
+				    Typed

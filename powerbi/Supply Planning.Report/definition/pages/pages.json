@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1_sop",
+    "p2_forecast",
+    "p3_mps",
+    "p4_capacity",
+    "p5_mrp",
+    "p6_exceptions",
+    "p7_pegging",
+    "p8_supplier"
+  ],
+  "activePageName": "p1_sop"
+}

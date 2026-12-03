@@ -1,0 +1,69 @@
+/// Rough-cut capacity: load vs available hours.
+table Capacity
+	lineageTag: 84fdf574-4f0d-47fd-a638-594bfed63b81
+
+	column 'work centre'
+		dataType: string
+		isHidden
+		lineageTag: 1a27d579-dae2-4a33-9c2a-1f0118e611eb
+		summarizeBy: none
+		sourceColumn: work centre
+
+	column week
+		dataType: int64
+		isHidden
+		lineageTag: b8c67678-a90d-427e-a09a-8f80f926f797
+		summarizeBy: none
+		sourceColumn: week
+
+	column 'week start'
+		dataType: dateTime
+		isHidden
+		formatString: dd-MMM-yyyy
+		lineageTag: cab1132f-8228-424d-be62-99b7ccb2f161
+		summarizeBy: none
+		sourceColumn: week start
+
+	column 'load hours'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 6e107697-111c-4b95-8224-493bbe3e73a9
+		summarizeBy: sum
+		sourceColumn: load hours
+
+	column 'available hours'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: f3a0b747-d567-4c40-b0ae-334dabb6ea8e
+		summarizeBy: sum
+		sourceColumn: available hours
+
+	column 'load pct'
+		dataType: double
+		formatString: 0%
+		lineageTag: 2ee38571-5921-467a-9969-5f5b9fb63dd8
+		summarizeBy: none
+		sourceColumn: load pct
+
+	column status
+		dataType: string
+		lineageTag: cfa15f90-5c5a-4ada-9245-a30c82169f91
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'capacity note'
+		dataType: string
+		lineageTag: a70b6dcb-dc48-4e20-9970-6413e5831003
+		summarizeBy: none
+		sourceColumn: capacity note
+
+	partition Capacity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_rccp.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"work centre", type text}, {"week", Int64.Type}, {"week start", type date}, {"load hours", type number}, {"available hours", type number}, {"load pct", type number}, {"status", type text}, {"capacity note", type text}}, "en-US")
+				in
+				    Typed

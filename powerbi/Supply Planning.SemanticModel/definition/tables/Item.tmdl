@@ -1,0 +1,186 @@
+/// Item master: finished goods, bulk, packaging and raw materials.
+table Item
+	lineageTag: 2152fea4-90b6-4384-b065-469e6736e874
+
+	column 'item code'
+		dataType: string
+		lineageTag: a40c800e-d5ba-40c3-94e1-bdca0d751128
+		summarizeBy: none
+		sourceColumn: item code
+
+	column 'item name'
+		dataType: string
+		lineageTag: b425a579-ac3e-4e46-bab1-daa02f799ba2
+		summarizeBy: none
+		sourceColumn: item name
+
+	column 'item type'
+		dataType: string
+		lineageTag: 948ea4f8-0490-4dbf-be0f-db3e88346c69
+		summarizeBy: none
+		sourceColumn: item type
+
+	column category
+		dataType: string
+		lineageTag: af80d66c-6328-4032-ade6-0e82e3d5cda1
+		summarizeBy: none
+		sourceColumn: category
+
+	column 'sub type'
+		dataType: string
+		lineageTag: c6dc4c07-a3f3-4207-83f8-222ee25da142
+		summarizeBy: none
+		sourceColumn: sub type
+
+	column status
+		dataType: string
+		lineageTag: a045bcc8-2afa-48b3-9050-9721e8bba0b7
+		summarizeBy: none
+		sourceColumn: status
+
+	column uom
+		dataType: string
+		lineageTag: 932681ae-404d-4745-a3f6-23bd9c105501
+		summarizeBy: none
+		sourceColumn: uom
+
+	column 'make buy'
+		dataType: string
+		lineageTag: 41b4d385-bc45-4620-b678-2be4641ddeb4
+		summarizeBy: none
+		sourceColumn: make buy
+
+	column 'supplier code'
+		dataType: string
+		lineageTag: 53136f7b-7452-43ab-baf2-3a612b7b3c26
+		summarizeBy: none
+		sourceColumn: supplier code
+
+	column 'work centre'
+		dataType: string
+		lineageTag: ced2a943-d1b8-4c03-9dc3-dfbed807b769
+		summarizeBy: none
+		sourceColumn: work centre
+
+	column 'low level code'
+		dataType: int64
+		lineageTag: 4b69d121-36e7-46dc-a7eb-b8a9c80a3301
+		summarizeBy: none
+		sourceColumn: low level code
+
+	column 'abc class'
+		dataType: string
+		lineageTag: 2a9a4893-bbc3-43b6-a844-67f474887049
+		summarizeBy: none
+		sourceColumn: abc class
+
+	column 'lead time weeks'
+		dataType: int64
+		lineageTag: 20054327-0915-4815-8037-a37b9b6bdd3b
+		summarizeBy: none
+		sourceColumn: lead time weeks
+
+	column 'lot rule'
+		dataType: string
+		lineageTag: 075e7b40-e34b-43b2-83dc-f4704d7788d3
+		summarizeBy: none
+		sourceColumn: lot rule
+
+	column 'lot qty'
+		dataType: double
+		lineageTag: 7626753d-0067-4c00-899e-c4f28ea2b774
+		summarizeBy: none
+		sourceColumn: lot qty
+
+	column moq
+		dataType: double
+		lineageTag: 33ed1140-c4ca-4fea-b8bf-79a08e095f32
+		summarizeBy: none
+		sourceColumn: moq
+
+	column 'order multiple'
+		dataType: double
+		lineageTag: 40bfde9b-ed93-42de-a12b-f50cb082eb18
+		summarizeBy: none
+		sourceColumn: order multiple
+
+	column 'poq weeks'
+		dataType: double
+		lineageTag: 90af01b2-d425-4959-b7c0-5fa1e6dffd0a
+		summarizeBy: none
+		sourceColumn: poq weeks
+
+	column 'safety stock weeks'
+		dataType: double
+		lineageTag: dfa02781-94aa-4cf3-b8de-d11f4cc18278
+		summarizeBy: none
+		sourceColumn: safety stock weeks
+
+	column 'safety stock qty'
+		dataType: double
+		lineageTag: c4e1a15f-7105-4599-822d-dc07a0afbc46
+		summarizeBy: none
+		sourceColumn: safety stock qty
+
+	column 'yield pct'
+		dataType: double
+		formatString: 0%
+		lineageTag: 94e57a42-753b-4df4-98ff-ae74637793ed
+		summarizeBy: none
+		sourceColumn: yield pct
+
+	column 'std cost'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 8372aa01-7b28-4a05-a791-cb14187488ae
+		summarizeBy: none
+		sourceColumn: std cost
+
+	column 'unit price'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f4371d22-b164-4d6b-894e-9a3de5133258
+		summarizeBy: none
+		sourceColumn: unit price
+
+	column 'pack size'
+		dataType: double
+		lineageTag: f00c5162-dbd1-4dfd-8707-68abf5c20680
+		summarizeBy: none
+		sourceColumn: pack size
+
+	column 'pack uom'
+		dataType: string
+		lineageTag: 14facdf6-29d8-4d95-9c66-dc49c11b59db
+		summarizeBy: none
+		sourceColumn: pack uom
+
+	column 'units per shipper'
+		dataType: double
+		lineageTag: 0bcb5f55-b997-470c-9adf-94b1b64fa6cc
+		summarizeBy: none
+		sourceColumn: units per shipper
+
+	column 'launch month'
+		dataType: string
+		lineageTag: ded3ae82-12f4-4dd0-82ab-8ec889eae8d7
+		summarizeBy: none
+		sourceColumn: launch month
+
+	column 'avg weekly usage est'
+		dataType: double
+		lineageTag: b51c26f5-ceda-4feb-b8c0-c8f67715eb31
+		summarizeBy: none
+		sourceColumn: avg weekly usage est
+
+	partition Item = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "master\items.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Blanks = Table.ReplaceValue(Renamed, "", null, Replacer.ReplaceValue, {"lot qty", "moq", "order multiple", "poq weeks", "safety stock weeks", "unit price", "pack size", "units per shipper"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"item code", type text}, {"item name", type text}, {"item type", type text}, {"category", type text}, {"sub type", type text}, {"status", type text}, {"uom", type text}, {"make buy", type text}, {"supplier code", type text}, {"work centre", type text}, {"low level code", Int64.Type}, {"abc class", type text}, {"lead time weeks", Int64.Type}, {"lot rule", type text}, {"lot qty", type number}, {"moq", type number}, {"order multiple", type number}, {"poq weeks", type number}, {"safety stock weeks", type number}, {"safety stock qty", type number}, {"yield pct", type number}, {"std cost", type number}, {"unit price", type number}, {"pack size", type number}, {"pack uom", type text}, {"units per shipper", type number}, {"launch month", type text}, {"avg weekly usage est", type number}}, "en-US")
+				in
+				    Typed

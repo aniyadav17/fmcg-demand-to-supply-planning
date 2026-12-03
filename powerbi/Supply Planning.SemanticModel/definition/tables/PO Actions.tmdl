@@ -1,0 +1,72 @@
+/// Reschedule message for every open purchase order.
+table 'PO Actions'
+	lineageTag: 86f731c0-bead-4b40-b809-c0f4060d3f9c
+
+	column 'po number'
+		dataType: string
+		lineageTag: 50f1ee18-5de2-4c6b-b2a5-cd5bd1ecba03
+		summarizeBy: none
+		sourceColumn: po number
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: d9e2d461-f6f6-45dd-8baf-e3e81c2f8e5a
+		summarizeBy: none
+		sourceColumn: item code
+
+	column 'supplier code'
+		dataType: string
+		isHidden
+		lineageTag: 47f9ef5f-dff4-483d-8dcd-d03af2223baf
+		summarizeBy: none
+		sourceColumn: supplier code
+
+	column qty
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: a9e9f8de-6c0b-4d41-93e0-89e0d82f81b6
+		summarizeBy: sum
+		sourceColumn: qty
+
+	column 'original due week'
+		dataType: int64
+		lineageTag: 5d896d55-16ed-4a17-ab17-6fbab3cf0690
+		summarizeBy: none
+		sourceColumn: original due week
+
+	column 'current due week'
+		dataType: int64
+		lineageTag: db750b75-b769-4d00-984c-85e348823685
+		summarizeBy: none
+		sourceColumn: current due week
+
+	column 'suggested week'
+		dataType: double
+		lineageTag: 7dfb2b7c-678a-4730-ba95-0b178ecf48c2
+		summarizeBy: none
+		sourceColumn: suggested week
+
+	column action
+		dataType: string
+		lineageTag: ca71f2d1-b4e0-485c-b82f-dae067dd9e1b
+		summarizeBy: none
+		sourceColumn: action
+
+	column note
+		dataType: string
+		lineageTag: 1b42edd7-f07d-4d7e-b599-4de3c7a4602e
+		summarizeBy: none
+		sourceColumn: note
+
+	partition 'PO Actions' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_po_actions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Blanks = Table.ReplaceValue(Renamed, "", null, Replacer.ReplaceValue, {"suggested week"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"po number", type text}, {"item code", type text}, {"supplier code", type text}, {"qty", type number}, {"original due week", Int64.Type}, {"current due week", Int64.Type}, {"suggested week", type number}, {"action", type text}, {"note", type text}}, "en-US")
+				in
+				    Typed

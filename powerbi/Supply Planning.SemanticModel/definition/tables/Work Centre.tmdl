@@ -1,0 +1,70 @@
+/// Mixing vessels and filling lines.
+table 'Work Centre'
+	lineageTag: 2745c8d9-dc9a-4473-b358-fc059ab1f90c
+
+	column 'work centre'
+		dataType: string
+		lineageTag: 1d3ac6ba-ecf0-4ce6-8be0-7c05bc6fbf4e
+		summarizeBy: none
+		sourceColumn: work centre
+
+	column 'work centre name'
+		dataType: string
+		lineageTag: b1cc34fa-eae3-4bd0-a511-8734aaa4934c
+		summarizeBy: none
+		sourceColumn: work centre name
+
+	column 'wc type'
+		dataType: string
+		lineageTag: 3f2889fb-1898-4cb9-854f-a0c6e595c7a9
+		summarizeBy: none
+		sourceColumn: wc type
+
+	column 'nominal units per min'
+		dataType: double
+		lineageTag: bb22883d-2c18-409e-866a-556b558b7c9e
+		summarizeBy: none
+		sourceColumn: nominal units per min
+
+	column oee
+		dataType: double
+		formatString: 0%
+		lineageTag: 04333ca7-2e57-4f4c-bf39-fcc898b8adce
+		summarizeBy: none
+		sourceColumn: oee
+
+	column 'batch size kg'
+		dataType: double
+		lineageTag: 7d369854-baaa-4397-9137-2a13520cae29
+		summarizeBy: none
+		sourceColumn: batch size kg
+
+	column 'hours per batch'
+		dataType: double
+		lineageTag: 23640923-d954-4597-a018-5e8931056830
+		summarizeBy: none
+		sourceColumn: hours per batch
+
+	column 'setup hours per order'
+		dataType: double
+		lineageTag: e785fd17-ccc4-405d-9dd6-8bd76e29fb88
+		summarizeBy: none
+		sourceColumn: setup hours per order
+
+	column 'hours per week'
+		dataType: double
+		lineageTag: 2cb056dc-7d62-4663-9b59-cc6979ec75d6
+		summarizeBy: none
+		sourceColumn: hours per week
+
+	partition 'Work Centre' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "master\work_centres.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Blanks = Table.ReplaceValue(Renamed, "", null, Replacer.ReplaceValue, {"nominal units per min", "oee", "batch size kg", "hours per batch"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"work centre", type text}, {"work centre name", type text}, {"wc type", type text}, {"nominal units per min", type number}, {"oee", type number}, {"batch size kg", type number}, {"hours per batch", type number}, {"setup hours per order", type number}, {"hours per week", type number}}, "en-US")
+				in
+				    Typed

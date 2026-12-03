@@ -1,0 +1,62 @@
+/// Every method's forecast for the Jul-Dec 2026 holdout and the future months.
+table 'Forecast Holdout'
+	lineageTag: e0d646a2-d504-4501-a6e9-3c6b72d85a6f
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: bafb780d-91eb-478d-a80c-1de1e54e51a4
+		summarizeBy: none
+		sourceColumn: item code
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: dd-MMM-yyyy
+		lineageTag: 28c06655-5268-45cd-a593-e00f9a8cfd5b
+		summarizeBy: none
+		sourceColumn: month
+
+	column method
+		dataType: string
+		lineageTag: 1c9c99a3-2e1f-419d-bf8f-727611814239
+		summarizeBy: none
+		sourceColumn: method
+
+	column 'forecast qty'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 53485390-d048-412f-88fe-43f63110725f
+		summarizeBy: sum
+		sourceColumn: forecast qty
+
+	column 'actual qty'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: e4fcfb20-74e3-4c5f-8b4d-ccfa20d1d4da
+		summarizeBy: sum
+		sourceColumn: actual qty
+
+	column phase
+		dataType: string
+		lineageTag: e15affa0-ab04-450b-a011-74fdc7238518
+		summarizeBy: none
+		sourceColumn: phase
+
+	column selected
+		dataType: boolean
+		lineageTag: e6262a08-54d4-48d6-a3b7-99e7f199e184
+		summarizeBy: none
+		sourceColumn: selected
+
+	partition 'Forecast Holdout' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Blanks = Table.ReplaceValue(Renamed, "", null, Replacer.ReplaceValue, {"actual qty"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"item code", type text}, {"month", type date}, {"method", type text}, {"forecast qty", Int64.Type}, {"actual qty", type number}, {"phase", type text}, {"selected", type logical}}, "en-US")
+				in
+				    Typed

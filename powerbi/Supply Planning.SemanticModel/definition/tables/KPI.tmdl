@@ -1,0 +1,318 @@
+/// All report measures (the table itself holds no data).
+table KPI
+	lineageTag: 0caa1522-2b85-468a-8e38-4b91af5c318b
+
+	/// Units sold (history).
+	measure 'Sales Qty' = SUM('Sales History'[qty])
+		formatString: #,##0
+		displayFolder: 1. Forecast
+		lineageTag: 0b3fbe0a-00b9-42b4-88a2-93c462dee95b
+
+	measure 'Consensus Forecast Qty' = SUM('Consensus Forecast'[consensus forecast])
+		formatString: #,##0
+		displayFolder: 1. Forecast
+		lineageTag: b4036617-43d2-4fcf-a524-238215556a92
+
+	measure 'Statistical Forecast Qty' = SUM('Consensus Forecast'[stat forecast])
+		formatString: #,##0
+		displayFolder: 1. Forecast
+		lineageTag: a7266343-ca75-41db-9d20-94eca521515d
+
+	/// How much the S&OP overrides moved the statistical forecast.
+	measure 'Override Impact %' = DIVIDE([Consensus Forecast Qty] - [Statistical Forecast Qty], [Statistical Forecast Qty])
+		formatString: 0.0%
+		displayFolder: 1. Forecast
+		lineageTag: 644710e1-8537-49f5-9592-9c3d660da82a
+
+	/// Jan-Jun 2027 consensus forecast at distributor price.
+	measure 'Consensus Forecast H1 (L)' = DIVIDE(CALCULATE(SUM('Consensus Forecast'[consensus value]), 'Consensus Forecast'[month] < DATE(2027, 7, 1)), 100000)
+		formatString: "₹ "#,##0.0" L"
+		displayFolder: 1. Forecast
+		lineageTag: 5ee113f9-7923-4ed3-b0fa-b1dfd8c0f50b
+
+	/// Actual sales for past months, consensus forecast for plan months.
+	measure 'History + Forecast Qty' = IF(MAX('Month'[phase]) = "History", [Sales Qty], [Consensus Forecast Qty])
+		formatString: #,##0
+		displayFolder: 1. Forecast
+		lineageTag: 99968dfe-f105-4ee8-bc7c-4386383133da
+
+	/// Volume-weighted WAPE of the selected method on the Jul-Dec 2026 holdout.
+	measure 'Holdout WAPE' = DIVIDE(SUMX(FILTER('Forecast Accuracy', 'Forecast Accuracy'[selected]), 'Forecast Accuracy'[wape] * 'Forecast Accuracy'[holdout actual]), SUMX(FILTER('Forecast Accuracy', 'Forecast Accuracy'[selected]), 'Forecast Accuracy'[holdout actual]))
+		formatString: 0.0%
+		displayFolder: 1. Forecast
+		lineageTag: 67abd7cb-9568-490d-af52-b1156c399566
+
+	measure 'Forecast Accuracy %' = 1 - [Holdout WAPE]
+		formatString: 0.0%
+		displayFolder: 1. Forecast
+		lineageTag: a7eb3a87-205b-443e-af21-9492f37d4541
+
+	/// Forecast minus actual; negative = under-forecast.
+	measure 'Holdout Bias %' = DIVIDE(SUMX(FILTER('Forecast Accuracy', 'Forecast Accuracy'[selected]), 'Forecast Accuracy'[holdout forecast] - 'Forecast Accuracy'[holdout actual]), SUMX(FILTER('Forecast Accuracy', 'Forecast Accuracy'[selected]), 'Forecast Accuracy'[holdout actual]))
+		formatString: 0.0%
+		displayFolder: 1. Forecast
+		lineageTag: 9199315b-b339-447a-bb8b-297246a07e81
+
+	/// Volume-weighted WAPE of whichever methods are in context.
+	measure 'Method WAPE' = DIVIDE(SUMX('Forecast Accuracy', 'Forecast Accuracy'[wape] * 'Forecast Accuracy'[holdout actual]), SUM('Forecast Accuracy'[holdout actual]))
+		formatString: 0.0%
+		displayFolder: 1. Forecast
+		lineageTag: 600b4ba7-4e74-4158-b8e0-8d0773bb0360
+
+	measure 'Selected Method' = CALCULATE(MAX('Forecast Accuracy'[method]), 'Forecast Accuracy'[selected] = TRUE())
+		displayFolder: 1. Forecast
+		lineageTag: cb23b065-62a8-4890-b345-75a2aabaee63
+
+	measure 'Selected WAPE' = CALCULATE(MAX('Forecast Accuracy'[wape]), 'Forecast Accuracy'[selected] = TRUE())
+		formatString: 0.0%
+		displayFolder: 1. Forecast
+		lineageTag: 3b141d5b-6e92-4792-b84f-308a23e36d6a
+
+	measure 'Selected MAPE' = CALCULATE(MAX('Forecast Accuracy'[mape]), 'Forecast Accuracy'[selected] = TRUE())
+		formatString: 0.0%
+		displayFolder: 1. Forecast
+		lineageTag: 4b4fa8ff-9e91-437b-8e8c-487b4a9073d9
+
+	measure 'Selected Bias %' = CALCULATE(MAX('Forecast Accuracy'[bias pct]), 'Forecast Accuracy'[selected] = TRUE())
+		formatString: 0.0%
+		displayFolder: 1. Forecast
+		lineageTag: c5d1a2db-5fdf-4c78-b35d-2017434679c4
+
+	/// Forecast of the selected method for Jul-Dec 2026.
+	measure 'Holdout Forecast Qty' = CALCULATE(SUM('Forecast Holdout'[forecast qty]), 'Forecast Holdout'[selected] = TRUE(), 'Forecast Holdout'[phase] = "Holdout")
+		formatString: #,##0
+		displayFolder: 1. Forecast
+		lineageTag: d2863d46-f23d-450d-b372-16920d82f81e
+
+	measure 'Overrides That Helped' = COUNTROWS(FILTER('Forecast Value Add', 'Forecast Value Add'[fva pts] > 0))
+		formatString: #,##0
+		displayFolder: 1. Forecast
+		lineageTag: 0ba530c8-20ca-4172-8e01-8abde46f715f
+
+	measure 'Overrides That Hurt' = COUNTROWS(FILTER('Forecast Value Add', 'Forecast Value Add'[fva pts] < 0))
+		formatString: #,##0
+		displayFolder: 1. Forecast
+		lineageTag: 68ed8232-6f9b-41da-9deb-0c3e7c887b95
+
+	measure 'Weekly Forecast' = SUM(MPS[forecast qty])
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: 3b2f70f0-6233-411b-a440-417805b3cdb6
+
+	measure 'Customer Orders' = SUM(MPS[customer orders])
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: ebeb0082-a5af-4ec7-8550-226adae38602
+
+	measure 'Demand Used' = SUM(MPS[demand qty])
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: 43fccd23-5379-4730-b8b7-c345ccd5f079
+
+	measure 'Firm Receipts' = SUM(MPS[scheduled receipt])
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: 89cd25f7-eb6d-4fc5-b52b-55791550c326
+
+	measure 'MPS Receipts' = SUM(MPS[mps receipt])
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: 5a8f6863-b562-40aa-82fe-acc03ea92dc1
+
+	/// MPS receipts at standard cost.
+	measure 'MPS Value (L)' = DIVIDE(SUM(MPS[mps value]), 100000)
+		formatString: "₹ "#,##0.0" L"
+		displayFolder: 2. MPS
+		lineageTag: 5421d061-1871-4f6d-83e4-f0fbd91300cb
+
+	measure 'Projected Available' = SUM(MPS[projected available])
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: ad69feb9-4943-4a1b-8d0e-127f34b1edfe
+
+	measure 'FG Safety Stock' = SUM(MPS[safety stock])
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: 1ec1804b-4661-4c9c-8d90-d6272d028f50
+
+	/// Available to promise.
+	measure ATP = SUM(MPS[atp])
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: 70311cfa-6b93-4862-b4c0-9c5fb3263b30
+
+	measure 'FG Weeks Below Safety Stock' = COUNTROWS(FILTER(MPS, MPS[below safety stock]))
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: d86bab47-e974-4ff2-b7ca-f8cb47387ad5
+
+	measure 'MPS Orders' = COUNTROWS(FILTER('Planned Orders', 'Planned Orders'[order type] = "MPS production"))
+		formatString: #,##0
+		displayFolder: 2. MPS
+		lineageTag: bbaf9e91-0aca-45d3-aed2-68e3cf87c20e
+
+	measure 'Gross Requirement' = SUM(MRP[gross requirement])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: b651f363-92e0-42fc-a960-9034b74c9e65
+
+	measure 'Scheduled Receipts' = SUM(MRP[scheduled receipt])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: 6bcdb31d-241b-4382-8ae5-173c98f1bff0
+
+	measure 'Planned Receipts' = SUM(MRP[planned receipt])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: ad1d5fbf-7e27-46f8-bfe5-87d5c3a7d196
+
+	measure 'Planned Releases' = SUM(MRP[planned release]) + SUM(MRP[past due release])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: 8abac28c-1010-4b35-911b-e985ac151231
+
+	/// After the plan is carried out.
+	measure 'Projected Balance' = SUM(MRP[projected balance])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: 87af2961-bfd1-41f6-9c53-d075d69bdf72
+
+	/// Stock + open POs at current dates, no new orders.
+	measure 'Projected As-Is' = SUM(MRP[projected as is])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: 6d8ebfde-a4a4-4937-990a-67154117d114
+
+	measure 'Material Safety Stock' = SUM(MRP[safety stock])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: aa89135f-85c8-4e43-b79c-e5f262f68bd7
+
+	measure 'Planned Purchase Orders' = COUNTROWS(FILTER('Planned Orders', 'Planned Orders'[order type] = "Purchase"))
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: f2e1f899-8bde-418f-b2b9-dee14cbeae5d
+
+	measure 'Planned Purchase Value (L)' = DIVIDE(CALCULATE(SUM('Planned Orders'[value]), 'Planned Orders'[order type] = "Purchase"), 100000)
+		formatString: "₹ "#,##0.0" L"
+		displayFolder: 3. MRP
+		lineageTag: e7828c54-c414-4103-9d55-26f60c507838
+
+	measure 'Planned Order Qty' = SUM('Planned Orders'[qty])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: 503cbffa-6af2-4d48-a374-6e4256849e5b
+
+	measure 'Planned Order Value (L)' = DIVIDE(SUM('Planned Orders'[value]), 100000)
+		formatString: "₹ "#,##0.0" L"
+		displayFolder: 3. MRP
+		lineageTag: 24d30069-fd54-47bc-9273-a34786740dde
+
+	measure 'Past-due Releases' = COUNTROWS(FILTER('Planned Orders', 'Planned Orders'[past due release]))
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: 7fba21e7-7830-4470-b980-eb9aa320e2b9
+
+	measure 'Pegged Qty' = SUM(Pegging[req qty])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: 5b5b3781-2720-45e9-9302-ec8f079d4fc9
+
+	measure 'Finished Goods Affected' = DISTINCTCOUNT(Pegging[fg item])
+		formatString: #,##0
+		displayFolder: 3. MRP
+		lineageTag: c3872bd2-db00-4ecc-a069-dd47864ea7be
+
+	measure 'Load Hours' = SUM(Capacity[load hours])
+		formatString: #,##0.0
+		displayFolder: 4. Capacity
+		lineageTag: 76078590-acea-4111-ae58-7f955d852c4f
+
+	measure 'Available Hours' = SUM(Capacity[available hours])
+		formatString: #,##0.0
+		displayFolder: 4. Capacity
+		lineageTag: 1b93cc37-bbbf-4437-8b97-a2a31895f6c8
+
+	measure 'Load %' = DIVIDE([Load Hours], [Available Hours])
+		formatString: 0%
+		displayFolder: 4. Capacity
+		lineageTag: 99819257-0cd2-4a95-a025-cd182b18aedf
+
+	measure 'Peak Load %' = MAXX(Capacity, Capacity[load pct])
+		formatString: 0%
+		displayFolder: 4. Capacity
+		lineageTag: 8e1b4d6d-f4b3-451b-b9a6-489b8c1f3ded
+
+	/// Work-centre weeks above 100% load.
+	measure 'Overloaded Weeks' = COUNTROWS(FILTER(Capacity, Capacity[status] = "Overload"))
+		formatString: #,##0
+		displayFolder: 4. Capacity
+		lineageTag: cd8068c0-e8df-4bf0-903b-3d495841ee07
+
+	measure 'Hours Over Capacity' = SUMX(Capacity, MAX(0, Capacity[load hours] - Capacity[available hours]))
+		formatString: #,##0.0
+		displayFolder: 4. Capacity
+		lineageTag: c5995177-e5f8-4aab-8bca-fcac654a1e49
+
+	measure Exceptions = COUNTROWS(Exceptions)
+		formatString: #,##0
+		displayFolder: 5. Exceptions
+		lineageTag: 08381c9b-5a78-45d0-876b-0c47133f33d0
+
+	measure 'High Severity' = CALCULATE([Exceptions], Exceptions[severity] = "High")
+		formatString: #,##0
+		displayFolder: 5. Exceptions
+		lineageTag: e7229c7b-2e0c-4299-b2b3-f749a1e66573
+
+	measure 'Shortages in Lead Time' = CALCULATE([Exceptions], Exceptions[exception type] = "Shortage inside lead time")
+		formatString: #,##0
+		displayFolder: 5. Exceptions
+		lineageTag: 76cd5ba0-2983-4265-b8c3-2b7f32ba9b27
+
+	measure Expedites = CALCULATE([Exceptions], Exceptions[exception type] = "Expedite")
+		formatString: #,##0
+		displayFolder: 5. Exceptions
+		lineageTag: 77b98799-3563-46e9-a750-5c1ea093b3c6
+
+	measure 'Defer or Cancel' = CALCULATE([Exceptions], Exceptions[exception type] IN {"Defer", "Cancel"})
+		formatString: #,##0
+		displayFolder: 5. Exceptions
+		lineageTag: afb66190-60cb-4f1e-8fe9-1684d099652f
+
+	measure 'Exception Value (L)' = DIVIDE(SUM(Exceptions[value]), 100000)
+		formatString: "₹ "#,##0.0" L"
+		displayFolder: 5. Exceptions
+		lineageTag: 24face2d-0763-4b45-8b13-f277e3a9f96e
+
+	measure 'Open PO Qty' = SUM('PO Actions'[qty])
+		formatString: #,##0
+		displayFolder: 6. Supply
+		lineageTag: 6f9fda86-acc2-4620-b2de-851b41650c5c
+
+	measure 'Open POs' = COUNTROWS('PO Actions')
+		formatString: #,##0
+		displayFolder: 6. Supply
+		lineageTag: 6dc2cda1-665c-4288-a884-75aad0547782
+
+	measure 'POs to Reschedule' = COUNTROWS(FILTER('PO Actions', 'PO Actions'[action] <> "None"))
+		formatString: #,##0
+		displayFolder: 6. Supply
+		lineageTag: cf158cf8-5b87-4f12-8ba9-c70b3011c532
+
+	measure 'Suppliers in Plan' = CALCULATE(DISTINCTCOUNT('Planned Orders'[supplier code]), 'Planned Orders'[order type] = "Purchase")
+		formatString: #,##0
+		displayFolder: 6. Supply
+		lineageTag: e455cf02-9f5d-4e36-b080-e66d9ea77357
+
+	column KPI
+		dataType: string
+		isHidden
+		lineageTag: 55949066-c4f2-4478-bc05-aae03bfb9a26
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [KPI]
+
+	partition KPI = calculated
+		mode: import
+		source =
+				ROW("KPI", BLANK())

@@ -1,0 +1,68 @@
+/// WAPE, MAPE and bias of each method on the six-month holdout.
+table 'Forecast Accuracy'
+	lineageTag: a44cca55-95e0-4a3c-9cd8-3ae03d871403
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: 7946c422-06d3-4f31-b161-6ee59b4269e0
+		summarizeBy: none
+		sourceColumn: item code
+
+	column method
+		dataType: string
+		lineageTag: ffb14bab-178c-4a8c-82cc-181691668322
+		summarizeBy: none
+		sourceColumn: method
+
+	column wape
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8f05814c-1692-4392-bdf5-478226e08978
+		summarizeBy: sum
+		sourceColumn: wape
+
+	column mape
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c4dc501f-cc16-43c5-9e28-929d79a3d10a
+		summarizeBy: sum
+		sourceColumn: mape
+
+	column 'bias pct'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 08e3c968-0830-49fb-a497-8957761c5be2
+		summarizeBy: none
+		sourceColumn: bias pct
+
+	column 'holdout actual'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 00c76106-5de8-4cd2-ae3b-30163fee88b7
+		summarizeBy: sum
+		sourceColumn: holdout actual
+
+	column 'holdout forecast'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 510b8882-8efc-4b6a-8250-f512564f5efd
+		summarizeBy: sum
+		sourceColumn: holdout forecast
+
+	column selected
+		dataType: boolean
+		lineageTag: d5aa6c83-9006-42a4-bbf0-251b729a3aae
+		summarizeBy: none
+		sourceColumn: selected
+
+	partition 'Forecast Accuracy' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_forecast_accuracy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"item code", type text}, {"method", type text}, {"wape", type number}, {"mape", type number}, {"bias pct", type number}, {"holdout actual", type number}, {"holdout forecast", type number}, {"selected", type logical}}, "en-US")
+				in
+				    Typed

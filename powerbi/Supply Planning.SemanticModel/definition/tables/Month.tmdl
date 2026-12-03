@@ -1,0 +1,47 @@
+/// Months Jan-2024 to Jul-2027 (history and plan).
+table Month
+	lineageTag: cb48b954-db55-49ef-aa1a-0da2c135f168
+
+	column month
+		dataType: dateTime
+		formatString: dd-MMM-yyyy
+		lineageTag: 82f03693-94be-4ce8-9177-93c9d618b934
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'month label'
+		dataType: string
+		lineageTag: 869176b1-7773-4709-aec6-35c74dc62593
+		summarizeBy: none
+		sortByColumn: 'month sort'
+		sourceColumn: month label
+
+	column 'month sort'
+		dataType: int64
+		isHidden
+		lineageTag: 16a53d12-ede7-40dd-99c5-9c8e964de2ff
+		summarizeBy: none
+		sourceColumn: month sort
+
+	column year
+		dataType: int64
+		lineageTag: b7e7f8ab-447c-42b0-8ca0-618fa6263fe8
+		summarizeBy: none
+		sourceColumn: year
+
+	column phase
+		dataType: string
+		lineageTag: 56722d0e-384d-4663-bed0-97f39eaffc3e
+		summarizeBy: none
+		sourceColumn: phase
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\dim_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"month", type date}, {"month label", type text}, {"month sort", Int64.Type}, {"year", Int64.Type}, {"phase", type text}}, "en-US")
+				in
+				    Typed

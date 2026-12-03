@@ -1,0 +1,71 @@
+/// Each component requirement traced to the finished good and MPS week behind it.
+table Pegging
+	lineageTag: 307e6143-8af9-48d8-8a54-d3a59254555c
+
+	column component
+		dataType: string
+		isHidden
+		lineageTag: 2ead4d65-8f4d-4d93-a94d-fac06791b49a
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'component type'
+		dataType: string
+		lineageTag: f382652f-db41-459a-9b2f-4a7b3cde83a5
+		summarizeBy: none
+		sourceColumn: component type
+
+	column 'req week'
+		dataType: int64
+		isHidden
+		lineageTag: eaa854fc-fa21-49f8-b34e-6d612530bcf7
+		summarizeBy: none
+		sourceColumn: req week
+
+	column 'parent item'
+		dataType: string
+		lineageTag: 2db91a60-603d-490a-9d9b-622bc5ff8187
+		summarizeBy: none
+		sourceColumn: parent item
+
+	column 'parent order id'
+		dataType: string
+		lineageTag: 13ea121d-e084-4d0d-a9e6-59d1c06a8eda
+		summarizeBy: none
+		sourceColumn: parent order id
+
+	column 'fg item'
+		dataType: string
+		lineageTag: f49e11b4-ce50-410f-9f87-884e41246435
+		summarizeBy: none
+		sourceColumn: fg item
+
+	column 'fg due week'
+		dataType: int64
+		lineageTag: 9a8ef539-4c96-446f-8cd6-78f01a21e968
+		summarizeBy: none
+		sourceColumn: fg due week
+
+	column 'req qty'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: da5ba8aa-3300-42cb-9bb8-3a720f07f010
+		summarizeBy: sum
+		sourceColumn: req qty
+
+	column 'fg item name'
+		dataType: string
+		lineageTag: 8c2b5eae-2abc-44a7-9d06-c329537825de
+		summarizeBy: none
+		sourceColumn: fg item name
+
+	partition Pegging = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_pegging.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"component", type text}, {"component type", type text}, {"req week", Int64.Type}, {"parent item", type text}, {"parent order id", type text}, {"fg item", type text}, {"fg due week", Int64.Type}, {"req qty", type number}, {"fg item name", type text}}, "en-US")
+				in
+				    Typed

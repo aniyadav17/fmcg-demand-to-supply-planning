@@ -1,0 +1,85 @@
+/// Planned production and purchase orders from MPS and MRP.
+table 'Planned Orders'
+	lineageTag: 2804d4b7-5497-457b-9914-65507b65c4c1
+
+	column 'order id'
+		dataType: string
+		lineageTag: b4a7ba82-c583-4a58-baad-54c1ff4acafd
+		summarizeBy: none
+		sourceColumn: order id
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: a54c60f0-c13f-440a-bf9a-91b3587b7d18
+		summarizeBy: none
+		sourceColumn: item code
+
+	column 'order type'
+		dataType: string
+		lineageTag: c8e1d4d9-71cf-45ff-9143-033acde2e639
+		summarizeBy: none
+		sourceColumn: order type
+
+	column 'supplier code'
+		dataType: string
+		isHidden
+		lineageTag: a25fcfd0-2c09-475c-a88d-0efcb67249c8
+		summarizeBy: none
+		sourceColumn: supplier code
+
+	column 'work centre'
+		dataType: string
+		lineageTag: e9d90f67-5338-44eb-a74a-181c81ca76bf
+		summarizeBy: none
+		sourceColumn: work centre
+
+	column qty
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 66750dae-425f-436f-bede-8c1722732b2f
+		summarizeBy: sum
+		sourceColumn: qty
+
+	column 'release week'
+		dataType: int64
+		lineageTag: 2b9486c4-126d-4ce7-aa3d-e0431003a54a
+		summarizeBy: none
+		sourceColumn: release week
+
+	column 'due week'
+		dataType: int64
+		isHidden
+		lineageTag: 24d1abd2-a9c4-4e36-8422-4cad80001230
+		summarizeBy: none
+		sourceColumn: due week
+
+	column 'past due release'
+		dataType: boolean
+		lineageTag: 43cb1c59-8136-4e34-a858-ee98d6e505e8
+		summarizeBy: none
+		sourceColumn: past due release
+
+	column 'release week clamped'
+		dataType: int64
+		lineageTag: 7ec119e3-1589-4ae2-9e3d-c35bda804eac
+		summarizeBy: none
+		sourceColumn: release week clamped
+
+	column value
+		dataType: double
+		formatString: #,##0
+		lineageTag: a6a57862-d8ee-40cb-a908-d3eed08a7535
+		summarizeBy: sum
+		sourceColumn: value
+
+	partition 'Planned Orders' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_planned_orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"order id", type text}, {"item code", type text}, {"order type", type text}, {"supplier code", type text}, {"work centre", type text}, {"qty", type number}, {"release week", Int64.Type}, {"due week", Int64.Type}, {"past due release", type logical}, {"release week clamped", Int64.Type}, {"value", type number}}, "en-US")
+				in
+				    Typed

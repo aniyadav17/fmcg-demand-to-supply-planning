@@ -1,0 +1,49 @@
+item_code,month,override_pct,reason_code,owner,comment
+FG-TP-CHR-100,2026-07-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-100,2026-08-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-100,2026-09-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-100,2026-10-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-100,2026-11-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-100,2026-12-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-150,2026-07-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-150,2026-08-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-150,2026-09-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-150,2026-10-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-150,2026-11-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-TP-CHR-150,2026-12-01,0.15,DIST_EXPANSION,Sales - Modern Trade,New chain listings
+FG-HO-ALM-200,2026-07-01,0.2,SALES_OPTIMISM,Sales - North,Expected repeat of Feb promo
+FG-HO-ALM-200,2026-08-01,0.2,SALES_OPTIMISM,Sales - North,Expected repeat of Feb promo
+FG-HO-ALM-200,2026-09-01,0.2,SALES_OPTIMISM,Sales - North,Expected repeat of Feb promo
+FG-HO-ALM-200,2026-10-01,0.2,SALES_OPTIMISM,Sales - North,Expected repeat of Feb promo
+FG-HO-ALM-200,2026-11-01,0.2,SALES_OPTIMISM,Sales - North,Expected repeat of Feb promo
+FG-HO-ALM-200,2026-12-01,0.2,SALES_OPTIMISM,Sales - North,Expected repeat of Feb promo
+FG-SH-AND-180,2026-07-01,-0.1,COMPETITOR,Marketing,Competitor price cut
+FG-SH-AND-180,2026-08-01,-0.1,COMPETITOR,Marketing,Competitor price cut
+FG-SH-AND-180,2026-09-01,-0.1,COMPETITOR,Marketing,Competitor price cut
+FG-SH-AND-180,2026-10-01,-0.1,COMPETITOR,Marketing,Competitor price cut
+FG-SH-AND-180,2026-11-01,-0.1,COMPETITOR,Marketing,Competitor price cut
+FG-SH-AND-180,2026-12-01,-0.1,COMPETITOR,Marketing,Competitor price cut
+FG-HW-LEM-200,2026-07-01,0.12,PROMO,Marketing,Monsoon hygiene campaign
+FG-HW-LEM-200,2026-08-01,0.12,PROMO,Marketing,Monsoon hygiene campaign
+FG-HW-LEM-200,2026-09-01,0.12,PROMO,Marketing,Monsoon hygiene campaign
+FG-TP-CHR-100,2027-01-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-100,2027-02-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-100,2027-03-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-100,2027-04-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-100,2027-05-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-100,2027-06-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-100,2027-07-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-150,2027-01-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-150,2027-02-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-150,2027-03-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-150,2027-04-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-150,2027-05-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-150,2027-06-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-TP-CHR-150,2027-07-01,0.18,DIST_EXPANSION,Sales - Modern Trade,Two more chains from Feb
+FG-SH-SMS-340,2027-04-01,0.25,PROMO,Marketing,Summer value-pack promotion
+FG-SH-SMS-340,2027-05-01,0.25,PROMO,Marketing,Summer value-pack promotion
+FG-HO-COC-500,2027-01-01,-0.1,CHANNEL_DESTOCK,Sales - South,Distributors carrying Diwali stock
+FG-HW-LEM-750,2027-03-01,0.08,NEW_DISTRIBUTOR,Sales - West,New distributor in Gujarat
+FG-HW-LEM-750,2027-04-01,0.08,NEW_DISTRIBUTOR,Sales - West,New distributor in Gujarat
+FG-HW-LEM-750,2027-05-01,0.08,NEW_DISTRIBUTOR,Sales - West,New distributor in Gujarat
+FG-HW-LEM-750,2027-06-01,0.08,NEW_DISTRIBUTOR,Sales - West,New distributor in Gujarat

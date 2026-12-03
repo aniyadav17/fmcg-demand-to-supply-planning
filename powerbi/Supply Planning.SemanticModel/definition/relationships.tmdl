@@ -1,0 +1,91 @@
+relationship Sales_History_item_code_Item_item_code
+	fromColumn: 'Sales History'.'item code'
+	toColumn: Item.'item code'
+
+relationship Sales_History_month_Month_month
+	fromColumn: 'Sales History'.month
+	toColumn: Month.month
+
+relationship Consensus_Forecast_item_code_Item_item_code
+	fromColumn: 'Consensus Forecast'.'item code'
+	toColumn: Item.'item code'
+
+relationship Consensus_Forecast_month_Month_month
+	fromColumn: 'Consensus Forecast'.month
+	toColumn: Month.month
+
+relationship Forecast_Holdout_item_code_Item_item_code
+	fromColumn: 'Forecast Holdout'.'item code'
+	toColumn: Item.'item code'
+
+relationship Forecast_Holdout_month_Month_month
+	fromColumn: 'Forecast Holdout'.month
+	toColumn: Month.month
+
+relationship Forecast_Accuracy_item_code_Item_item_code
+	fromColumn: 'Forecast Accuracy'.'item code'
+	toColumn: Item.'item code'
+
+relationship Forecast_Value_Add_item_code_Item_item_code
+	fromColumn: 'Forecast Value Add'.'item code'
+	toColumn: Item.'item code'
+
+relationship MPS_item_code_Item_item_code
+	fromColumn: MPS.'item code'
+	toColumn: Item.'item code'
+
+relationship MPS_week_Week_week
+	fromColumn: MPS.week
+	toColumn: Week.week
+
+relationship MRP_item_code_Item_item_code
+	fromColumn: MRP.'item code'
+	toColumn: Item.'item code'
+
+relationship MRP_week_Week_week
+	fromColumn: MRP.week
+	toColumn: Week.week
+
+relationship Planned_Orders_item_code_Item_item_code
+	fromColumn: 'Planned Orders'.'item code'
+	toColumn: Item.'item code'
+
+relationship Planned_Orders_due_week_Week_week
+	fromColumn: 'Planned Orders'.'due week'
+	toColumn: Week.week
+
+relationship Planned_Orders_supplier_code_Supplier_supplier_code
+	fromColumn: 'Planned Orders'.'supplier code'
+	toColumn: Supplier.'supplier code'
+
+relationship Exceptions_item_code_Item_item_code
+	fromColumn: Exceptions.'item code'
+	toColumn: Item.'item code'
+
+relationship Exceptions_week_Week_week
+	fromColumn: Exceptions.week
+	toColumn: Week.week
+
+relationship Pegging_component_Item_item_code
+	fromColumn: Pegging.component
+	toColumn: Item.'item code'
+
+relationship Pegging_req_week_Week_week
+	fromColumn: Pegging.'req week'
+	toColumn: Week.week
+
+relationship Capacity_work_centre_Work_Centre_work_centre
+	fromColumn: Capacity.'work centre'
+	toColumn: 'Work Centre'.'work centre'
+
+relationship Capacity_week_Week_week
+	fromColumn: Capacity.week
+	toColumn: Week.week
+
+relationship PO_Actions_item_code_Item_item_code
+	fromColumn: 'PO Actions'.'item code'
+	toColumn: Item.'item code'
+
+relationship PO_Actions_supplier_code_Supplier_supplier_code
+	fromColumn: 'PO Actions'.'supplier code'
+	toColumn: Supplier.'supplier code'

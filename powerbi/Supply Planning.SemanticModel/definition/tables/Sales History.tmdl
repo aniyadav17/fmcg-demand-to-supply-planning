@@ -1,0 +1,49 @@
+/// Monthly sales by finished good and region, 2024-2026.
+table 'Sales History'
+	lineageTag: 33561aac-9465-496e-993c-119688eebbfa
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: dd-MMM-yyyy
+		lineageTag: 660ec984-9bc7-47e5-a156-14eb96e75acf
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: a2ace07c-1dfa-42fd-b162-bfd65f6784b5
+		summarizeBy: none
+		sourceColumn: item code
+
+	column region
+		dataType: string
+		lineageTag: 034f14fa-0201-4aaa-b145-796e6470b06c
+		summarizeBy: none
+		sourceColumn: region
+
+	column qty
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 69dcdf15-2e52-4472-814c-b2c42dff5aa2
+		summarizeBy: sum
+		sourceColumn: qty
+
+	column 'net value'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c1aa2c6b-b768-4cd7-82f0-ac9109b6bfbf
+		summarizeBy: sum
+		sourceColumn: net value
+
+	partition 'Sales History' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "input\sales_history.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"month", type date}, {"item code", type text}, {"region", type text}, {"qty", Int64.Type}, {"net value", Int64.Type}}, "en-US")
+				in
+				    Typed

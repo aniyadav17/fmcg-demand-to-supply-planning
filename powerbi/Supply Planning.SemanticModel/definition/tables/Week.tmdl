@@ -1,0 +1,61 @@
+/// The 26 planning weeks (Monday start) with time fence.
+table Week
+	lineageTag: ffc55cd3-28b6-4e53-a4b1-b4d14038f5ea
+
+	column week
+		dataType: int64
+		lineageTag: 5e38855a-ffc1-4cea-a78f-fdeda460396c
+		summarizeBy: none
+		sourceColumn: week
+
+	column 'week label'
+		dataType: string
+		lineageTag: a8b19bbb-3e59-4445-9a77-b946a04fcc58
+		summarizeBy: none
+		sortByColumn: week
+		sourceColumn: week label
+
+	column 'week start'
+		dataType: dateTime
+		formatString: dd-MMM-yyyy
+		lineageTag: efacd29e-9792-4000-ad90-0301cfa87111
+		summarizeBy: none
+		sourceColumn: week start
+
+	column 'week end'
+		dataType: dateTime
+		formatString: dd-MMM-yyyy
+		lineageTag: 104c8bc1-14c6-4713-98b6-421ce51c43ce
+		summarizeBy: none
+		sourceColumn: week end
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: dd-MMM-yyyy
+		lineageTag: 539743c9-3257-4d29-83b8-2b29ee9feb5f
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'fiscal year'
+		dataType: string
+		lineageTag: 3cfe22c1-ebf9-4417-8fd0-1abc767094b0
+		summarizeBy: none
+		sourceColumn: fiscal year
+
+	column fence
+		dataType: string
+		lineageTag: 6217635e-6901-4646-88b9-27856694d569
+		summarizeBy: none
+		sourceColumn: fence
+
+	partition Week = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\dim_week.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"week", Int64.Type}, {"week label", type text}, {"week start", type date}, {"week end", type date}, {"month", type date}, {"fiscal year", type text}, {"fence", type text}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,93 @@
+/// Action messages from MPS, MRP and capacity check.
+table Exceptions
+	lineageTag: 87b1ef23-553b-42d6-b06b-2c2eee3ee8be
+
+	column 'exception id'
+		dataType: string
+		lineageTag: 9f4f151a-4341-4911-8487-0f1aac1347f5
+		summarizeBy: none
+		sourceColumn: exception id
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: 9d260d7d-36a6-450a-bbf6-ec9636b57d32
+		summarizeBy: none
+		sourceColumn: item code
+
+	column week
+		dataType: int64
+		isHidden
+		lineageTag: 6939c9ba-4314-4e03-996a-64158d556ddb
+		summarizeBy: none
+		sourceColumn: week
+
+	column 'exception type'
+		dataType: string
+		lineageTag: 009a7428-da03-47e9-9eb4-c5b3250a5df0
+		summarizeBy: none
+		sourceColumn: exception type
+
+	column severity
+		dataType: string
+		lineageTag: a1b4cd48-35dd-41bc-b313-6fcbae12c8c3
+		summarizeBy: none
+		sortByColumn: 'severity rank'
+		sourceColumn: severity
+
+	column qty
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 3c8ea4e3-85b8-4b53-a394-3724c5566d27
+		summarizeBy: sum
+		sourceColumn: qty
+
+	column message
+		dataType: string
+		lineageTag: 023386c1-2856-49f8-ad3d-2692e6c4593d
+		summarizeBy: none
+		sourceColumn: message
+
+	column ref
+		dataType: string
+		lineageTag: a7565b9a-a934-4fc7-a859-405edbada4c1
+		summarizeBy: none
+		sourceColumn: ref
+
+	column value
+		dataType: double
+		formatString: #,##0
+		lineageTag: b12b6f9c-4458-470a-aed7-ecffdbc6dc59
+		summarizeBy: sum
+		sourceColumn: value
+
+	column 'item type'
+		dataType: string
+		lineageTag: 7b4dc205-c62f-49e0-9496-10aa736e35c5
+		summarizeBy: none
+		sourceColumn: item type
+
+	column 'severity rank'
+		dataType: int64
+		isHidden
+		lineageTag: 5e503b37-217f-4e57-8bfa-7c4806e2d90a
+		summarizeBy: none
+		sourceColumn: severity rank
+
+	column 'object name'
+		dataType: string
+		lineageTag: 950d83f5-3512-484c-8d2f-f7d1e48a60b4
+		summarizeBy: none
+		sourceColumn: object name
+
+	partition Exceptions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_exceptions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Blanks = Table.ReplaceValue(Renamed, "", null, Replacer.ReplaceValue, {"value"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"exception id", type text}, {"item code", type text}, {"week", Int64.Type}, {"exception type", type text}, {"severity", type text}, {"qty", type number}, {"message", type text}, {"ref", type text}, {"value", type number}, {"item type", type text}, {"severity rank", Int64.Type}, {"object name", type text}}, "en-US")
+				in
+				    Typed

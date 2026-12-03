@@ -1,0 +1,113 @@
+/// MRP grid: bulk, packaging and raw material x week.
+table MRP
+	lineageTag: b510fd2e-d3ff-45cb-8b6c-fa98cfb73809
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: db1a6107-4b2a-44c4-8f9f-631defd9c5bd
+		summarizeBy: none
+		sourceColumn: item code
+
+	column week
+		dataType: int64
+		isHidden
+		lineageTag: 274f0e7e-be89-4864-bb5f-e34c96488896
+		summarizeBy: none
+		sourceColumn: week
+
+	column 'week start'
+		dataType: dateTime
+		isHidden
+		formatString: dd-MMM-yyyy
+		lineageTag: 6f1eb2ae-dbf1-4508-994d-a6952c0c3219
+		summarizeBy: none
+		sourceColumn: week start
+
+	column 'gross requirement'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 20ea0143-d11a-414e-8018-5633f7056020
+		summarizeBy: sum
+		sourceColumn: gross requirement
+
+	column 'scheduled receipt'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 629c7b6d-a800-497b-98b0-186693aeb78a
+		summarizeBy: sum
+		sourceColumn: scheduled receipt
+
+	column 'scheduled receipt original'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: c606093c-7d6b-4d7d-8186-43eec57975ed
+		summarizeBy: sum
+		sourceColumn: scheduled receipt original
+
+	column 'net requirement'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 095463c4-fee3-4657-98de-b47dd2a162cf
+		summarizeBy: sum
+		sourceColumn: net requirement
+
+	column 'planned receipt'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: fed16efd-e58e-45d3-a629-5453788f37e4
+		summarizeBy: sum
+		sourceColumn: planned receipt
+
+	column 'planned release'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 6bbdd312-a5c9-4e7f-8f7a-1f7257e485a9
+		summarizeBy: sum
+		sourceColumn: planned release
+
+	column 'past due release'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: e9c16523-ff73-4ee5-b112-3ffe9cc7b63e
+		summarizeBy: sum
+		sourceColumn: past due release
+
+	column 'projected balance'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: f026d86a-9e8a-4323-8a4b-747d122da332
+		summarizeBy: sum
+		sourceColumn: projected balance
+
+	column 'projected as is'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 145a0a56-6984-4f75-bc44-d789dfcccc6a
+		summarizeBy: sum
+		sourceColumn: projected as is
+
+	column 'safety stock'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 87c54b18-df41-455c-b38b-8cdc6e7d8c56
+		summarizeBy: sum
+		sourceColumn: safety stock
+
+	column 'on hand start'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 41c946b6-999f-4d5d-ac55-0b3b24229416
+		summarizeBy: sum
+		sourceColumn: on hand start
+
+	partition MRP = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_mrp.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"item code", type text}, {"week", Int64.Type}, {"week start", type date}, {"gross requirement", type number}, {"scheduled receipt", type number}, {"scheduled receipt original", type number}, {"net requirement", type number}, {"planned receipt", type number}, {"planned release", type number}, {"past due release", type number}, {"projected balance", type number}, {"projected as is", type number}, {"safety stock", type number}, {"on hand start", type number}}, "en-US")
+				in
+				    Typed

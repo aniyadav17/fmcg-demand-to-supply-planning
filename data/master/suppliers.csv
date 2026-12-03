@@ -1,0 +1,13 @@
+supplier_code,supplier_name,city,country,lead_time_weeks,on_time_pct,in_full_pct,import_flag
+SUP01,Coastline Oil Mills,Kochi,India,3,0.93,0.97,False
+SUP02,Westgate Petro Specialities,Vapi,India,2,0.95,0.98,False
+SUP03,Fernhill Aromatics BV,Rotterdam,Netherlands,10,0.74,0.95,True
+SUP04,Sunvale Flavours & Fragrances,Mumbai,India,4,0.9,0.96,False
+SUP05,Kaveri Surfactants,Ankleshwar,India,3,0.91,0.97,False
+SUP06,Deccan Minerals,Hyderabad,India,2,0.96,0.99,False
+SUP07,Polestar Chem Additives,Thane,India,3,0.89,0.96,False
+SUP08,Bluecrest Plastics,Daman,India,4,0.88,0.97,False
+SUP09,Tristar Closures,Silvassa,India,3,0.84,0.95,False
+SUP10,Inkline Labels & Print,Pune,India,3,0.92,0.98,False
+SUP11,Laminex Tubes & Pouches,Baddi,India,5,0.87,0.96,False
+SUP12,Corrugo Board Mills,Nashik,India,2,0.95,0.99,False

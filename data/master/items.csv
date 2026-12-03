@@ -1,0 +1,108 @@
+item_code,item_name,item_type,category,sub_type,status,uom,make_buy,supplier_code,work_centre,low_level_code,abc_class,lead_time_weeks,lot_rule,lot_qty,moq,order_multiple,poq_weeks,safety_stock_weeks,safety_stock_qty,yield_pct,std_cost,unit_price,pack_size,pack_uom,units_per_shipper,launch_month,avg_weekly_usage_est
+BLK-HO-COC,Coconut hair oil bulk,Bulk,Hair Oil,Bulk,Active,kg,Make,,MV-1,1,,0,BATCH,2000.0,,,,,0.0,0.99,214.86,,,,,,10625.88
+BLK-HO-ALM,Almond hair oil bulk,Bulk,Hair Oil,Bulk,Active,kg,Make,,MV-1,1,,0,BATCH,2000.0,,,,,0.0,0.99,369.2,,,,,,5754.77
+BLK-HO-LNS,Light Non-Sticky hair oil bulk,Bulk,Hair Oil,Bulk,Active,kg,Make,,MV-1,1,,0,BATCH,2000.0,,,,,0.0,0.99,163.37,,,,,,4547.36
+BLK-SH-SMS,Smooth & Shine shampoo bulk,Bulk,Shampoo,Bulk,Active,kg,Make,,MV-2,1,,0,BATCH,3000.0,,,,,0.0,0.98,53.55,,,,,,5569.11
+BLK-SH-AND,Anti-Dandruff shampoo bulk,Bulk,Shampoo,Bulk,Active,kg,Make,,MV-2,1,,0,BATCH,3000.0,,,,,0.0,0.98,72.16,,,,,,4477.39
+BLK-TP-MNT,Mint Fresh toothpaste bulk,Bulk,Toothpaste,Bulk,Active,kg,Make,,PM-1,1,,0,BATCH,1500.0,,,,,0.0,0.97,70.58,,,,,,6908.19
+BLK-TP-CLV,Clove Care toothpaste bulk,Bulk,Toothpaste,Bulk,Active,kg,Make,,PM-1,1,,0,BATCH,1500.0,,,,,0.0,0.97,74.7,,,,,,3958.45
+BLK-TP-CHR,Charcoal toothpaste bulk,Bulk,Toothpaste,Bulk,Active,kg,Make,,PM-1,1,,0,BATCH,1500.0,,,,,0.0,0.97,101.71,,,,,,3118.22
+BLK-HW-LEM,Lemon handwash bulk,Bulk,Handwash,Bulk,Active,kg,Make,,MV-2,1,,0,BATCH,3000.0,,,,,0.0,0.98,37.6,,,,,,7189.62
+BLK-HW-ALO,Aloe handwash bulk,Bulk,Handwash,Bulk,Active,kg,Make,,MV-2,1,,0,BATCH,3000.0,,,,,0.0,0.98,45.77,,,,,,3490.89
+FG-HO-COC-100,Coconut Hair Oil 100 ml,Finished good,Hair Oil,Coconut,Active,pcs,Make,,F1,0,B,1,BATCH,8160.0,,,,1.5,0.0,1.0,27.38,62.0,100.0,ml,48.0,,15772.39
+FG-HO-COC-200,Coconut Hair Oil 200 ml,Finished good,Hair Oil,Coconut,Active,pcs,Make,,F1,0,A,1,BATCH,13200.0,,,,1.0,0.0,1.0,49.36,115.0,200.0,ml,24.0,,24937.89
+FG-HO-COC-500,Coconut Hair Oil 500 ml,Finished good,Hair Oil,Coconut,Active,pcs,Make,,F1,0,A,1,BATCH,5040.0,,,,1.0,0.0,1.0,113.88,255.0,500.0,ml,12.0,,9628.73
+FG-HO-ALM-100,Almond Hair Oil 100 ml,Finished good,Hair Oil,Almond,Active,pcs,Make,,F1,0,C,1,BATCH,6240.0,,,,2.0,0.0,1.0,41.79,85.0,100.0,ml,48.0,,10476.69
+FG-HO-ALM-200,Almond Hair Oil 200 ml,Finished good,Hair Oil,Almond,Active,pcs,Make,,F1,0,A,1,BATCH,8160.0,,,,1.0,0.0,1.0,78.18,160.0,200.0,ml,24.0,,15562.39
+FG-HO-ALM-500,Almond Hair Oil 500 ml,Finished good,Hair Oil,Almond,Active,pcs,Make,,F1,0,A,1,BATCH,3000.0,,,,1.0,0.0,1.0,185.94,360.0,500.0,ml,12.0,,4005.2
+FG-HO-LNS-100,Light Non-Sticky Hair Oil 100 ml,Finished good,Hair Oil,Light Non-Sticky,Active,pcs,Make,,F1,0,C,1,BATCH,4320.0,,,,2.0,0.0,1.0,22.57,75.0,100.0,ml,48.0,,7870.27
+FG-HO-LNS-200,Light Non-Sticky Hair Oil 200 ml,Finished good,Hair Oil,Light Non-Sticky,Active,pcs,Make,,F1,0,A,1,BATCH,7200.0,,,,1.0,0.0,1.0,39.74,140.0,200.0,ml,24.0,,12581.61
+FG-HO-LNS-500,Light Non-Sticky Hair Oil 500 ml,Finished good,Hair Oil,Light Non-Sticky,Active,pcs,Make,,F1,0,B,1,BATCH,3000.0,,,,1.5,0.0,1.0,89.84,310.0,500.0,ml,12.0,,3132.79
+FG-SH-SMS-180,Smooth & Shine Shampoo 180 ml,Finished good,Shampoo,Smooth & Shine,Active,pcs,Make,,F2,0,A,1,BATCH,8160.0,,,,1.0,0.0,1.0,19.51,145.0,180.0,ml,24.0,,15551.64
+FG-SH-SMS-340,Smooth & Shine Shampoo 340 ml,Finished good,Shampoo,Smooth & Shine,Active,pcs,Make,,F2,0,A,1,BATCH,4080.0,,,,1.0,0.0,1.0,31.6,255.0,340.0,ml,12.0,,7588.02
+FG-SH-AND-180,Anti-Dandruff Shampoo 180 ml,Finished good,Shampoo,Anti-Dandruff,Active,pcs,Make,,F2,0,A,1,BATCH,6000.0,,,,1.0,0.0,1.0,22.98,165.0,180.0,ml,24.0,,11250.61
+FG-SH-AND-340,Anti-Dandruff Shampoo 340 ml,Finished good,Shampoo,Anti-Dandruff,Active,pcs,Make,,F2,0,A,1,BATCH,4080.0,,,,1.0,0.0,1.0,38.15,290.0,340.0,ml,12.0,,6763.58
+FG-TP-MNT-100,Mint Fresh Toothpaste 100 g,Finished good,Toothpaste,Mint Fresh,Active,pcs,Make,,F3,0,A,1,BATCH,18000.0,,,,1.0,0.0,1.0,15.07,55.0,100.0,g,72.0,,34332.69
+FG-TP-MNT-150,Mint Fresh Toothpaste 150 g,Finished good,Toothpaste,Mint Fresh,Active,pcs,Make,,F3,0,A,1,BATCH,12000.0,,,,1.0,0.0,1.0,19.55,78.0,150.0,g,48.0,,22485.56
+FG-TP-CLV-100,Clove Care Toothpaste 100 g,Finished good,Toothpaste,Clove Care,Active,pcs,Make,,F3,0,B,1,BATCH,10080.0,,,,1.5,0.0,1.0,15.49,58.0,100.0,g,72.0,,19353.2
+FG-TP-CLV-150,Clove Care Toothpaste 150 g,Finished good,Toothpaste,Clove Care,Active,pcs,Make,,F3,0,B,1,BATCH,7200.0,,,,1.5,0.0,1.0,20.17,82.0,150.0,g,48.0,,13097.57
+FG-TP-CHR-100,Charcoal Toothpaste 100 g,Finished good,Toothpaste,Charcoal,New launch,pcs,Make,,F3,0,C,1,BATCH,9360.0,,,,2.0,0.0,1.0,18.23,75.0,100.0,g,72.0,2025-07,16290.37
+FG-TP-CHR-150,Charcoal Toothpaste 150 g,Finished good,Toothpaste,Charcoal,New launch,pcs,Make,,F3,0,C,1,BATCH,5280.0,,,,2.0,0.0,1.0,24.29,105.0,150.0,g,48.0,2025-07,9620.66
+FG-HW-LEM-200,Lemon Handwash 200 ml,Finished good,Handwash,Lemon,Active,pcs,Make,,F2,0,A,1,BATCH,7200.0,,,,1.0,0.0,1.0,21.28,99.0,200.0,ml,24.0,,13471.14
+FG-HW-LEM-750,Lemon Handwash 750 ml refill pouch,Finished good,Handwash,Lemon,Active,pcs,Make,,F2,0,B,1,BATCH,3000.0,,,,1.5,0.0,1.0,39.22,199.0,750.0,ml,12.0,,5758.68
+FG-HW-ALO-200,Aloe Handwash 200 ml,Finished good,Handwash,Aloe,Discontinued,pcs,Make,,F2,0,C,1,BATCH,2400.0,,,,2.0,0.0,1.0,22.96,105.0,200.0,ml,24.0,,0.0
+FG-HW-ALO-750,Aloe Handwash 750 ml refill pouch,Finished good,Handwash,Aloe,Active,pcs,Make,,F2,0,B,1,BATCH,3000.0,,,,1.5,0.0,1.0,45.5,210.0,750.0,ml,12.0,,4540.33
+PKG-BTL-HO-100,PET bottle 100 ml (oil),Packaging,Packaging,Bottle,Active,pcs,Buy,SUP08,,1,,4,POQ,,,2000.0,4.0,1.5,51700.0,1.0,3.2,,,,,,34460.55
+PKG-CAP-FLIP-24,Flip-top cap 24 mm (common),Packaging,Packaging,Cap,Active,pcs,Buy,SUP09,,1,,3,MOQ_MULT,,50000.0,10000.0,,1.5,172720.0,1.0,1.1,,,,,,115143.51
+PKG-LBL-HO-COC-100,Label Coconut Hair Oil 100 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,24140.0,1.0,0.45,,,,,,16087.84
+PKG-SHP-48,Corrugated shipper - 48 units,Packaging,Packaging,Shipper,Active,pcs,Buy,SUP12,,1,,2,POQ,,,500.0,2.0,1.5,2500.0,1.0,34.0,,,,,,1660.8
+PKG-BTL-HO-200,PET bottle 200 ml (oil),Packaging,Packaging,Bottle,Active,pcs,Buy,SUP08,,1,,4,POQ,,,2000.0,4.0,1.5,80420.0,1.0,4.6,,,,,,53612.7
+PKG-LBL-HO-COC-200,Label Coconut Hair Oil 200 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,38160.0,1.0,0.45,,,,,,25436.64
+PKG-SHP-24,Corrugated shipper - 24 units,Packaging,Packaging,Shipper,Active,pcs,Buy,SUP12,,1,,2,POQ,,,500.0,2.0,1.5,5870.0,1.0,29.0,,,,,,3909.28
+PKG-BTL-HO-500,PET bottle 500 ml (oil),Packaging,Packaging,Bottle,Active,pcs,Buy,SUP08,,1,,4,POQ,,,2000.0,4.0,1.5,25410.0,1.0,7.8,,,,,,16934.38
+PKG-CAP-SCRW-28,Screw cap 28 mm,Packaging,Packaging,Cap,Active,pcs,Buy,SUP09,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,25410.0,1.0,1.4,,,,,,16934.38
+PKG-LBL-HO-COC-500,Label Coconut Hair Oil 500 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,14740.0,1.0,0.45,,,,,,9821.3
+PKG-SHP-12,Corrugated shipper - 12 units,Packaging,Packaging,Shipper,Active,pcs,Buy,SUP12,,1,,2,POQ,,,500.0,2.0,1.5,5210.0,1.0,24.0,,,,,,3468.69
+PKG-LBL-HO-ALM-100,Label Almond Hair Oil 100 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,16030.0,1.0,0.45,,,,,,10686.22
+PKG-LBL-HO-ALM-200,Label Almond Hair Oil 200 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,23820.0,1.0,0.45,,,,,,15873.64
+PKG-LBL-HO-ALM-500,Label Almond Hair Oil 500 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,6130.0,1.0,0.45,,,,,,4085.3
+PKG-LBL-HO-LNS-100,Label Light Non-Sticky Hair Oil 100 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,12050.0,1.0,0.45,,,,,,8027.67
+PKG-LBL-HO-LNS-200,Label Light Non-Sticky Hair Oil 200 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,19250.0,1.0,0.45,,,,,,12833.24
+PKG-LBL-HO-LNS-500,Label Light Non-Sticky Hair Oil 500 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,4800.0,1.0,0.45,,,,,,3195.44
+PKG-BTL-SH-180,HDPE bottle 180 ml (shampoo),Packaging,Packaging,Bottle,Active,pcs,Buy,SUP08,,1,,4,POQ,,,2000.0,4.0,1.5,40610.0,1.0,4.9,,,,,,27070.26
+PKG-LBL-SH-SMS-180,Label Smooth & Shine Shampoo 180 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,23800.0,1.0,0.45,,,,,,15862.67
+PKG-BTL-SH-340,HDPE bottle 340 ml (shampoo),Packaging,Packaging,Bottle,Active,pcs,Buy,SUP08,,1,,4,POQ,,,2000.0,4.0,1.5,21750.0,1.0,6.9,,,,,,14495.11
+PKG-CAP-FLIP-28,Flip-top cap 28 mm,Packaging,Packaging,Cap,Active,pcs,Buy,SUP09,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,21750.0,1.0,1.5,,,,,,14495.11
+PKG-LBL-SH-SMS-340,Label Smooth & Shine Shampoo 340 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,11610.0,1.0,0.45,,,,,,7739.78
+PKG-LBL-SH-AND-180,Label Anti-Dandruff Shampoo 180 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,17220.0,1.0,0.45,,,,,,11475.62
+PKG-LBL-SH-AND-340,Label Anti-Dandruff Shampoo 340 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,10350.0,1.0,0.45,,,,,,6898.85
+PKG-TUB-MNT-100,Printed lami tube Mint Fresh 100 g,Packaging,Packaging,Tube,Active,pcs,Buy,SUP11,,1,,5,MOQ_MULT,,25000.0,5000.0,,1.5,52280.0,1.0,3.6,,,,,,34847.68
+PKG-CAP-TUBE-STD,Tube cap standard,Packaging,Packaging,Cap,Active,pcs,Buy,SUP09,,1,,3,MOQ_MULT,,50000.0,10000.0,,1.5,174500.0,1.0,0.6,,,,,,116331.85
+PKG-CTN-TP-MNT-100,Printed carton Mint Fresh 100 g,Packaging,Packaging,Carton,Active,pcs,Buy,SUP12,,1,,2,MOQ_MULT,,20000.0,5000.0,,1.5,52280.0,1.0,1.3,,,,,,34847.68
+PKG-SHP-72,Corrugated shipper - 72 units,Packaging,Packaging,Shipper,Active,pcs,Buy,SUP12,,1,,2,POQ,,,500.0,2.0,1.5,1470.0,1.0,38.0,,,,,,976.76
+PKG-TUB-MNT-150,Printed lami tube Mint Fresh 150 g,Packaging,Packaging,Tube,Active,pcs,Buy,SUP11,,1,,5,MOQ_MULT,,25000.0,5000.0,,1.5,34240.0,1.0,4.3,,,,,,22822.84
+PKG-CTN-TP-MNT-150,Printed carton Mint Fresh 150 g,Packaging,Packaging,Carton,Active,pcs,Buy,SUP12,,1,,2,MOQ_MULT,,20000.0,5000.0,,1.5,34240.0,1.0,1.3,,,,,,22822.84
+PKG-TUB-CLV-100,Printed lami tube Clove Care 100 g,Packaging,Packaging,Tube,Active,pcs,Buy,SUP11,,1,,5,MOQ_MULT,,25000.0,5000.0,,1.5,29470.0,1.0,3.6,,,,,,19643.5
+PKG-CTN-TP-CLV-100,Printed carton Clove Care 100 g,Packaging,Packaging,Carton,Active,pcs,Buy,SUP12,,1,,2,MOQ_MULT,,20000.0,5000.0,,1.5,29470.0,1.0,1.3,,,,,,19643.5
+PKG-TUB-CLV-150,Printed lami tube Clove Care 150 g,Packaging,Packaging,Tube,Active,pcs,Buy,SUP11,,1,,5,MOQ_MULT,,25000.0,5000.0,,1.5,19950.0,1.0,4.3,,,,,,13294.03
+PKG-CTN-TP-CLV-150,Printed carton Clove Care 150 g,Packaging,Packaging,Carton,Active,pcs,Buy,SUP12,,1,,2,MOQ_MULT,,20000.0,5000.0,,1.5,19950.0,1.0,1.3,,,,,,13294.03
+PKG-TUB-CHR-100,Printed lami tube Charcoal 100 g,Packaging,Packaging,Tube,Active,pcs,Buy,SUP11,,1,,5,MOQ_MULT,,25000.0,5000.0,,1.5,24810.0,1.0,3.6,,,,,,16534.73
+PKG-CTN-TP-CHR-100,Printed carton Charcoal 100 g,Packaging,Packaging,Carton,Active,pcs,Buy,SUP12,,1,,2,MOQ_MULT,,20000.0,5000.0,,1.5,24810.0,1.0,1.3,,,,,,16534.73
+PKG-TUB-CHR-150,Printed lami tube Charcoal 150 g,Packaging,Packaging,Tube,Active,pcs,Buy,SUP11,,1,,5,MOQ_MULT,,25000.0,5000.0,,1.5,14650.0,1.0,4.3,,,,,,9764.96
+PKG-CTN-TP-CHR-150,Printed carton Charcoal 150 g,Packaging,Packaging,Carton,Active,pcs,Buy,SUP12,,1,,2,MOQ_MULT,,100000.0,5000.0,,1.5,14650.0,1.0,1.3,,,,,,9764.96
+PKG-BTL-HW-200,PET bottle 200 ml (handwash),Packaging,Packaging,Bottle,Active,pcs,Buy,SUP08,,1,,4,POQ,,,2000.0,4.0,1.5,20410.0,1.0,5.2,,,,,,13605.85
+PKG-PUMP-24,Lotion pump 24 mm,Packaging,Packaging,Pump,Active,pcs,Buy,SUP09,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,20410.0,1.0,4.8,,,,,,13605.85
+PKG-LBL-HW-LEM-200,Label Lemon Handwash 200 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,20620.0,1.0,0.45,,,,,,13740.56
+PKG-PCH-HW-LEM-750,Printed spout pouch Lemon 750 ml,Packaging,Packaging,Pouch,Active,pcs,Buy,SUP11,,1,,5,MOQ_MULT,,20000.0,5000.0,,1.5,8770.0,1.0,6.4,,,,,,5845.06
+PKG-LBL-HW-ALO-200,Label Aloe Handwash 200 ml,Packaging,Packaging,Label,Active,pcs,Buy,SUP10,,1,,3,MOQ_MULT,,20000.0,5000.0,,1.5,0.0,1.0,0.45,,,,,,0.0
+PKG-PCH-HW-ALO-750,Printed spout pouch Aloe 750 ml,Packaging,Packaging,Pouch,Active,pcs,Buy,SUP11,,1,,5,MOQ_MULT,,20000.0,5000.0,,1.5,6920.0,1.0,6.4,,,,,,4608.43
+RM-OIL-COCONUT,Refined coconut oil,Raw material,Raw material,Oil,Active,kg,Buy,SUP01,,2,,3,MOQ_MULT,,2000.0,1000.0,,1.5,17662.0,1.0,185.0,,,,,,11774.2
+RM-OIL-ALMOND,Sweet almond oil,Raw material,Raw material,Oil,Active,kg,Buy,SUP01,,2,,3,MOQ_MULT,,200.0,50.0,,1.5,1308.0,1.0,1450.0,,,,,,871.94
+RM-OIL-LLP,Light liquid paraffin,Raw material,Raw material,Oil,Active,kg,Buy,SUP02,,2,,2,MOQ_MULT,,2000.0,1000.0,,1.5,12345.0,1.0,115.0,,,,,,8229.85
+RM-FRG-COCONUT,Coconut fragrance (imported),Raw material,Raw material,Frg,Active,kg,Buy,SUP03,,2,,10,MOQ_MULT,,500.0,50.0,,3.0,226.0,1.0,3400.0,,,,,,75.13
+RM-FRG-ALMOND,Almond fragrance (imported),Raw material,Raw material,Frg,Active,kg,Buy,SUP03,,2,,10,MOQ_MULT,,200.0,50.0,,3.0,210.0,1.0,3800.0,,,,,,69.75
+RM-FRG-FLORAL,Floral fragrance,Raw material,Raw material,Frg,Active,kg,Buy,SUP04,,2,,4,MOQ_MULT,,100.0,25.0,,1.5,151.0,1.0,2100.0,,,,,,100.58
+RM-FRG-MENTHOL,Menthol-cool fragrance,Raw material,Raw material,Frg,Active,kg,Buy,SUP04,,2,,4,MOQ_MULT,,100.0,25.0,,1.5,55.0,1.0,2300.0,,,,,,36.55
+RM-FRG-LEMON,Lemon fragrance,Raw material,Raw material,Frg,Active,kg,Buy,SUP04,,2,,4,MOQ_MULT,,100.0,25.0,,1.5,67.0,1.0,1900.0,,,,,,44.02
+RM-FRG-ALOE,Aloe fragrance,Raw material,Raw material,Frg,Active,kg,Buy,SUP04,,2,,4,MOQ_MULT,,100.0,25.0,,1.5,33.0,1.0,2000.0,,,,,,21.37
+RM-FLV-MINT,Mint flavour,Raw material,Raw material,Flv,Active,kg,Buy,SUP04,,2,,4,MOQ_MULT,,100.0,25.0,,1.5,165.0,1.0,2250.0,,,,,,109.79
+RM-FLV-CLOVE,Clove flavour,Raw material,Raw material,Flv,Active,kg,Buy,SUP04,,2,,4,MOQ_MULT,,100.0,25.0,,1.5,62.0,1.0,2650.0,,,,,,40.81
+RM-SLES,Sodium laureth sulphate 70%,Raw material,Raw material,Sles,Active,kg,Buy,SUP05,,2,,3,MOQ_MULT,,1000.0,200.0,,1.5,3481.0,1.0,125.0,,,,,,2320.03
+RM-CAPB,Cocamidopropyl betaine,Raw material,Raw material,Capb,Active,kg,Buy,SUP05,,2,,3,MOQ_MULT,,400.0,200.0,,1.5,1106.0,1.0,140.0,,,,,,737.02
+RM-SLS,Sodium lauryl sulphate powder,Raw material,Raw material,Sls,Active,kg,Buy,SUP05,,2,,3,MOQ_MULT,,250.0,25.0,,1.5,325.0,1.0,180.0,,,,,,216.26
+RM-GLYCERIN,Glycerin IP,Raw material,Raw material,Glycerin,Active,kg,Buy,SUP05,,2,,3,MOQ_MULT,,500.0,250.0,,1.5,327.0,1.0,110.0,,,,,,217.97
+RM-SALT,Sodium chloride (refined),Raw material,Raw material,Salt,Active,kg,Buy,SUP06,,2,,2,MOQ_MULT,,1000.0,50.0,,1.5,341.0,1.0,9.0,,,,,,227.14
+RM-CACO3,Calcium carbonate (dental grade),Raw material,Raw material,Caco3,Active,kg,Buy,SUP06,,2,,2,MOQ_MULT,,5000.0,1000.0,,1.5,6722.0,1.0,18.0,,,,,,4481.09
+RM-SILICA,Precipitated silica,Raw material,Raw material,Silica,Active,kg,Buy,SUP06,,2,,2,MOQ_MULT,,1000.0,250.0,,1.5,1564.0,1.0,160.0,,,,,,1042.34
+RM-CHARCOAL,Activated charcoal powder,Raw material,Raw material,Charcoal,Active,kg,Buy,SUP06,,2,,2,MOQ_MULT,,100.0,25.0,,1.5,97.0,1.0,450.0,,,,,,64.29
+RM-SORBITOL,Sorbitol 70% solution,Raw material,Raw material,Sorbitol,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,2000.0,250.0,,1.5,5889.0,1.0,72.0,,,,,,3925.81
+RM-CMC,Carboxymethyl cellulose,Raw material,Raw material,Cmc,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,100.0,25.0,,1.5,226.0,1.0,350.0,,,,,,150.6
+RM-SACCHARIN,Sodium saccharin,Raw material,Raw material,Saccharin,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,25.0,25.0,,1.5,44.0,1.0,620.0,,,,,,28.83
+RM-PRES-01,Preservative blend P1,Raw material,Raw material,Pres,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,50.0,25.0,,1.5,139.0,1.0,720.0,,,,,,92.28
+RM-ANTIOX,Antioxidant (tocopherol),Raw material,Raw material,Antiox,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,25.0,5.0,,1.5,64.0,1.0,900.0,,,,,,42.28
+RM-SILICONE,Silicone emulsion,Raw material,Raw material,Silicone,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,100.0,50.0,,1.5,86.0,1.0,610.0,,,,,,56.83
+RM-POLYQUAT,Polyquaternium conditioner,Raw material,Raw material,Polyquat,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,50.0,25.0,,1.5,26.0,1.0,920.0,,,,,,17.05
+RM-ZPT,Zinc pyrithione 48%,Raw material,Raw material,Zpt,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,50.0,25.0,,1.5,69.0,1.0,2550.0,,,,,,45.69
+RM-ALOE-EXT,Aloe vera extract,Raw material,Raw material,Aloe,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,25.0,5.0,,1.5,27.0,1.0,1500.0,,,,,,17.81
+RM-COLOUR-YEL,Colour - yellow,Raw material,Raw material,Colour,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,5.0,1.0,,1.5,8.0,1.0,1250.0,,,,,,5.11
+RM-COLOUR-GRN,Colour - green,Raw material,Raw material,Colour,Active,kg,Buy,SUP07,,2,,3,MOQ_MULT,,5.0,1.0,,1.5,2.0,1.0,1250.0,,,,,,1.07

@@ -1,0 +1,51 @@
+exception_id,item_code,week,exception_type,severity,qty,message,ref,value,item_type,severity_rank,object_name
+EX-0001,PKG-CAP-FLIP-24,1,Expedite,High,350000.0,"Expedite PO-270072 (350,000 pcs) from week 3 to week 1.",PO-270072,385000.0,Packaging,1,Flip-top cap 24 mm (common)
+EX-0002,FG-HO-COC-500,2,Frozen fence stock-out,High,5341.0,"Projected stock-out of 5,341 pcs in week 2, inside the frozen fence. Firm orders cannot cover demand; needs a schedule change or allocation of customer orders.",,608233.08,Finished good,1,Coconut Hair Oil 500 ml
+EX-0003,PKG-CAP-FLIP-24,2,Shortage inside lead time,High,6786.2,"Stock runs out in week 2 on current stock and PO dates; a new order (lead time 3 wk) cannot arrive in time. Worst gap 6,786 pcs.",,7464.82,Packaging,1,Flip-top cap 24 mm (common)
+EX-0004,PKG-TUB-CHR-150,2,Shortage inside lead time,High,14545.6,"Stock runs out in week 2 on current stock and PO dates; a new order (lead time 5 wk) cannot arrive in time. Worst gap 14,546 pcs.",,62546.08,Packaging,1,Printed lami tube Charcoal 150 g
+EX-0005,PKG-TUB-CHR-150,2,Expedite,High,75000.0,"Expedite PO-270035 (75,000 pcs) from week 4 to week 2.",PO-270035,322500.0,Packaging,1,Printed lami tube Charcoal 150 g
+EX-0006,RM-FRG-COCONUT,3,Expedite,High,500.0,Expedite PO-270071 (500 kg) from week 8 to week 3.,PO-270071,1700000.0,Raw material,1,Coconut fragrance (imported)
+EX-0007,RM-FRG-COCONUT,5,Shortage inside lead time,High,176.7737,Stock runs out in week 5 on current stock and PO dates; a new order (lead time 10 wk) cannot arrive in time. Worst gap 177 kg.,,601030.71,Raw material,1,Coconut fragrance (imported)
+EX-0008,RM-FRG-COCONUT,9,Past-due release,High,500.0,500 kg needed in week 9 but lead time is 10 weeks: the order should have been released 2 week(s) ago.,PL-RM-0144,1700000.0,Raw material,1,Coconut fragrance (imported)
+EX-0009,F2,13,Capacity overload,High,55.5,F2 needs 103.5 h against 48 h available in week 13 (216%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0010,F2,15,Capacity overload,High,2.5,F2 needs 98.5 h against 96 h available in week 15 (103%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0011,F2,16,Capacity overload,High,2.5,F2 needs 98.5 h against 96 h available in week 16 (103%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0012,F2,17,Capacity overload,High,2.1,F2 needs 98.1 h against 96 h available in week 17 (102%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0013,F2,18,Capacity overload,High,2.5,F2 needs 98.5 h against 96 h available in week 18 (103%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0014,F2,19,Capacity overload,High,2.1,F2 needs 98.1 h against 96 h available in week 19 (102%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0015,F2,21,Capacity overload,High,2.1,F2 needs 98.1 h against 96 h available in week 21 (102%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0016,F2,22,Capacity overload,High,7.0,F2 needs 103.0 h against 96 h available in week 22 (107%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0017,F2,23,Capacity overload,High,15.9,F2 needs 111.9 h against 96 h available in week 23 (117%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0018,F2,24,Capacity overload,High,15.1,F2 needs 111.1 h against 96 h available in week 24 (116%). Pre-build in an earlier week or add a shift.,F2,,Work centre,1,Bottle filling line - liquids (semi-auto)
+EX-0019,FG-HO-COC-500,1,Frozen fence below safety stock,Medium,4338.0,"Projected stock 4,918 below safety stock 9,256 in week 1 (frozen fence).",,494011.44,Finished good,2,Coconut Hair Oil 500 ml
+EX-0020,FG-HO-LNS-500,1,Frozen fence below safety stock,Medium,142.0,"Projected stock 4,560 below safety stock 4,702 in week 1 (frozen fence).",,12757.28,Finished good,2,Light Non-Sticky Hair Oil 500 ml
+EX-0021,FG-TP-CHR-100,1,Frozen fence below safety stock,Medium,29976.0,"Projected stock 7,243 below safety stock 37,219 in week 1 (frozen fence).",,546462.48,Finished good,2,Charcoal Toothpaste 100 g
+EX-0022,FG-TP-CHR-100,1,Orders exceed forecast,Medium,3840.0,"Booked orders 21,251 are 22% above forecast 17,411 in week 1; demand plan may be too low.",,70003.2,Finished good,2,Charcoal Toothpaste 100 g
+EX-0023,FG-TP-CHR-150,1,Frozen fence below safety stock,Medium,18077.0,"Projected stock 3,782 below safety stock 21,859 in week 1 (frozen fence).",,439090.33,Finished good,2,Charcoal Toothpaste 150 g
+EX-0024,FG-TP-CHR-150,1,Orders exceed forecast,Medium,2309.0,"Booked orders 12,550 are 23% above forecast 10,241 in week 1; demand plan may be too low.",,56085.61,Finished good,2,Charcoal Toothpaste 150 g
+EX-0025,FG-TP-CLV-150,1,Frozen fence below safety stock,Medium,4069.0,"Projected stock 15,075 below safety stock 19,144 in week 1 (frozen fence).",,82071.73,Finished good,2,Clove Care Toothpaste 150 g
+EX-0026,PKG-LBL-HW-ALO-200,1,No demand in horizon,Medium,18000.0,"18,000 pcs in stock with no requirement in 26 weeks - candidate for write-off or alternative use.",,8100.0,Packaging,2,Label Aloe Handwash 200 ml
+EX-0027,FG-HO-ALM-200,2,Frozen fence below safety stock,Medium,1378.0,"Projected stock 13,137 below safety stock 14,515 in week 2 (frozen fence).",,107732.04,Finished good,2,Almond Hair Oil 200 ml
+EX-0028,FG-TP-CHR-100,2,Frozen fence below safety stock,Medium,31774.0,"Projected stock 5,445 below safety stock 37,219 in week 2 (frozen fence).",,579240.02,Finished good,2,Charcoal Toothpaste 100 g
+EX-0029,FG-TP-CHR-100,2,Orders exceed forecast,Medium,3107.0,"Booked orders 20,518 are 18% above forecast 17,411 in week 2; demand plan may be too low.",,56640.61,Finished good,2,Charcoal Toothpaste 100 g
+EX-0030,FG-TP-CHR-150,2,Frozen fence below safety stock,Medium,19635.0,"Projected stock 2,224 below safety stock 21,859 in week 2 (frozen fence).",,476934.15,Finished good,2,Charcoal Toothpaste 150 g
+EX-0031,FG-TP-CHR-150,2,Orders exceed forecast,Medium,1877.0,"Booked orders 12,118 are 18% above forecast 10,241 in week 2; demand plan may be too low.",,45592.33,Finished good,2,Charcoal Toothpaste 150 g
+EX-0032,FG-TP-CLV-150,2,Frozen fence below safety stock,Medium,2817.0,"Projected stock 16,327 below safety stock 19,144 in week 2 (frozen fence).",,56818.89,Finished good,2,Clove Care Toothpaste 150 g
+EX-0033,PKG-LBL-HO-COC-200,3,Expedite,Medium,140000.0,"Expedite PO-270005 (140,000 pcs) from week 4 to week 3.",PO-270005,63000.0,Packaging,2,Label Coconut Hair Oil 200 ml
+EX-0034,PKG-LBL-HO-LNS-500,3,Expedite,Medium,20000.0,"Expedite PO-270015 (20,000 pcs) from week 4 to week 3.",PO-270015,9000.0,Packaging,2,Label Light Non-Sticky Hair Oil 500 ml
+EX-0035,PKG-LBL-HW-ALO-200,3,Cancel,Medium,20000.0,"Cancel PO-270073 (20,000 pcs) from week 3.",PO-270073,9000.0,Packaging,2,Label Aloe Handwash 200 ml
+EX-0036,RM-OIL-ALMOND,3,Expedite,Medium,4250.0,"Expedite PO-270043 (4,250 kg) from week 4 to week 3.",PO-270043,6162500.0,Raw material,2,Sweet almond oil
+EX-0037,RM-SLS,3,Expedite,Medium,1250.0,"Expedite PO-270054 (1,250 kg) from week 4 to week 3.",PO-270054,225000.0,Raw material,2,Sodium lauryl sulphate powder
+EX-0038,PKG-CTN-TP-CLV-100,5,Defer,Low,70000.0,"Defer PO-270030 (70,000 pcs) from week 2 to week 5.",PO-270030,91000.0,Packaging,3,Printed carton Clove Care 100 g
+EX-0039,PKG-CTN-TP-MNT-150,5,Defer,Low,90000.0,"Defer PO-270028 (90,000 pcs) from week 2 to week 5.",PO-270028,117000.0,Packaging,3,Printed carton Mint Fresh 150 g
+EX-0040,RM-CACO3,5,Defer,Low,17000.0,"Defer PO-270057 (17,000 kg) from week 2 to week 5.",PO-270057,306000.0,Raw material,3,Calcium carbonate (dental grade)
+EX-0041,RM-FRG-MENTHOL,5,Defer,Low,250.0,Defer PO-270047 (250 kg) from week 2 to week 5.,PO-270047,575000.0,Raw material,3,Menthol-cool fragrance
+EX-0042,PKG-BTL-SH-180,6,Defer,Low,174000.0,"Defer PO-270016 (174,000 pcs) from week 3 to week 6.",PO-270016,852600.0,Packaging,3,HDPE bottle 180 ml (shampoo)
+EX-0043,PKG-BTL-SH-340,6,Defer,Low,100000.0,"Defer PO-270018 (100,000 pcs) from week 3 to week 6.",PO-270018,690000.0,Packaging,3,HDPE bottle 340 ml (shampoo)
+EX-0044,PKG-LBL-SH-AND-340,6,Defer,Low,35000.0,"Defer PO-270022 (35,000 pcs) from week 2 to week 6.",PO-270022,15750.0,Packaging,3,Label Anti-Dandruff Shampoo 340 ml
+EX-0045,RM-SALT,6,Defer,Low,1000.0,"Defer PO-270056 (1,000 kg) from week 2 to week 6.",PO-270056,9000.0,Raw material,3,Sodium chloride (refined)
+EX-0046,RM-ZPT,6,Defer,Low,250.0,Defer PO-270067 (250 kg) from week 3 to week 6.,PO-270067,637500.0,Raw material,3,Zinc pyrithione 48%
+EX-0047,PKG-BTL-HO-500,7,Defer,Low,68000.0,"Defer PO-270074 (68,000 pcs) from week 2 to week 7.",PO-270074,530400.0,Packaging,3,PET bottle 500 ml (oil)
+EX-0048,PKG-LBL-HO-LNS-500,8,Lot-size excess,Low,17087.0,"Order of 20,000 pcs (MOQ 20,000) is 6.0 weeks of use above the need of 2,913. Ask the supplier for a lower MOQ.",PL-PKG-0254,7689.15,Packaging,3,Label Light Non-Sticky Hair Oil 500 ml
+EX-0049,RM-FRG-COCONUT,9,Lot-size excess,Low,441.6707,Order of 500 kg (MOQ 500) is 6.8 weeks of use above the need of 58. Ask the supplier for a lower MOQ.,PL-RM-0144,1501680.4,Raw material,3,Coconut fragrance (imported)
+EX-0050,PKG-CTN-TP-CHR-150,10,Lot-size excess,Low,97101.4,"Order of 100,000 pcs (MOQ 100,000) is 8.7 weeks of use above the need of 2,899. Ask the supplier for a lower MOQ.",PL-PKG-0111,126231.82,Packaging,3,Printed carton Charcoal 150 g

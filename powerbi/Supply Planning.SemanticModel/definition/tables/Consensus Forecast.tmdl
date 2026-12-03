@@ -1,0 +1,69 @@
+/// Statistical forecast, S&OP override and consensus forecast by month (Jan-Jul 2027).
+table 'Consensus Forecast'
+	lineageTag: 99fb5fe9-f150-4d8b-9f0a-117d13e0fa2b
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: 330204b4-351e-4cb5-91a1-dbeabaf6850f
+		summarizeBy: none
+		sourceColumn: item code
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: dd-MMM-yyyy
+		lineageTag: 50f0514b-73ec-4784-af91-149d0b167732
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'stat method'
+		dataType: string
+		lineageTag: bc8b1b0e-26d4-4b74-9b7f-b7bd025265cc
+		summarizeBy: none
+		sourceColumn: stat method
+
+	column 'stat forecast'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1be9e84d-a6c0-4eb3-a1be-a3ce77c80ae1
+		summarizeBy: sum
+		sourceColumn: stat forecast
+
+	column 'override pct'
+		dataType: double
+		formatString: 0%
+		lineageTag: ce8ae5c7-077d-43c6-b598-a0a050506ee8
+		summarizeBy: none
+		sourceColumn: override pct
+
+	column 'reason code'
+		dataType: string
+		lineageTag: cf747462-3ab9-4a78-bdcf-e00ab75f8ccf
+		summarizeBy: none
+		sourceColumn: reason code
+
+	column 'consensus forecast'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b7ec5512-fc90-42ca-8758-a24ba28dd3c7
+		summarizeBy: sum
+		sourceColumn: consensus forecast
+
+	column 'consensus value'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 401106aa-1d4f-4ccd-808c-1906caa5072a
+		summarizeBy: sum
+		sourceColumn: consensus value
+
+	partition 'Consensus Forecast' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_consensus_forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"item code", type text}, {"month", type date}, {"stat method", type text}, {"stat forecast", Int64.Type}, {"override pct", type number}, {"reason code", type text}, {"consensus forecast", Int64.Type}, {"consensus value", type number}}, "en-US")
+				in
+				    Typed

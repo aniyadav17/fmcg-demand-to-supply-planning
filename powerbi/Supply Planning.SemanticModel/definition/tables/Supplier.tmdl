@@ -1,0 +1,64 @@
+/// Suppliers with lead time and delivery reliability.
+table Supplier
+	lineageTag: ded3fcb6-e7e9-4bc3-a028-06edf717627a
+
+	column 'supplier code'
+		dataType: string
+		lineageTag: 9ce41aa2-2bd4-4b7f-8fad-0bdf8d56fd64
+		summarizeBy: none
+		sourceColumn: supplier code
+
+	column 'supplier name'
+		dataType: string
+		lineageTag: 8fb5c2ef-a057-4261-8edc-d573c9fb614a
+		summarizeBy: none
+		sourceColumn: supplier name
+
+	column city
+		dataType: string
+		lineageTag: f853e8e2-0085-4c82-8d94-c12b25b5fbf0
+		summarizeBy: none
+		sourceColumn: city
+
+	column country
+		dataType: string
+		lineageTag: 8258ff25-52cc-42ad-99f7-4ed0a91e28d4
+		summarizeBy: none
+		sourceColumn: country
+
+	column 'lead time weeks'
+		dataType: int64
+		lineageTag: 42ed9b62-1c88-4fa6-a9e3-2500b4fe699b
+		summarizeBy: none
+		sourceColumn: lead time weeks
+
+	column 'on time pct'
+		dataType: double
+		formatString: 0%
+		lineageTag: 0a56e65a-90b5-418a-b899-7b549287259a
+		summarizeBy: none
+		sourceColumn: on time pct
+
+	column 'in full pct'
+		dataType: double
+		formatString: 0%
+		lineageTag: 24f171bc-ca56-4fd9-a3e1-72a0c53fdbc5
+		summarizeBy: none
+		sourceColumn: in full pct
+
+	column 'import flag'
+		dataType: boolean
+		lineageTag: 23752d41-210a-4bbc-a156-bd58f6226aef
+		summarizeBy: none
+		sourceColumn: import flag
+
+	partition Supplier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "master\suppliers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"supplier code", type text}, {"supplier name", type text}, {"city", type text}, {"country", type text}, {"lead time weeks", Int64.Type}, {"on time pct", type number}, {"in full pct", type number}, {"import flag", type logical}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,68 @@
+/// Did the S&OP override make the forecast better or worse? (holdout)
+table 'Forecast Value Add'
+	lineageTag: dae2bcf7-66b3-40b8-9b6b-a632a7ea9210
+
+	column 'item code'
+		dataType: string
+		isHidden
+		lineageTag: cc6a533c-a733-40a7-9cf9-198e40f4b5f8
+		summarizeBy: none
+		sourceColumn: item code
+
+	column 'stat method'
+		dataType: string
+		lineageTag: b1716cda-6fbe-4e9e-8c05-bacc0fd4b88e
+		summarizeBy: none
+		sourceColumn: stat method
+
+	column 'stat wape'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ae5de3a0-9e99-4a72-9ac8-3d30269619fb
+		summarizeBy: none
+		sourceColumn: stat wape
+
+	column 'consensus wape'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 81da6fb3-7414-4ff3-ae1a-8ea30eb45114
+		summarizeBy: none
+		sourceColumn: consensus wape
+
+	column 'fva pts'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 1db52374-11c3-46f8-b52a-a3998246e319
+		summarizeBy: none
+		sourceColumn: fva pts
+
+	column 'stat bias pct'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 410559e6-91b0-4c69-98d7-f9f9fe5a3cf7
+		summarizeBy: none
+		sourceColumn: stat bias pct
+
+	column 'consensus bias pct'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: bf75da66-7541-4cfc-95cb-3c8ec90877d4
+		summarizeBy: none
+		sourceColumn: consensus bias pct
+
+	column 'reason code'
+		dataType: string
+		lineageTag: 7c338175-3d79-4dca-8545-091f9d4cc294
+		summarizeBy: none
+		sourceColumn: reason code
+
+	partition 'Forecast Value Add' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "output\fact_forecast_value_add.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.TransformColumnNames(Headers, each Text.Replace(_, "_", " ")),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"item code", type text}, {"stat method", type text}, {"stat wape", type number}, {"consensus wape", type number}, {"fva pts", type number}, {"stat bias pct", type number}, {"consensus bias pct", type number}, {"reason code", type text}}, "en-US")
+				in
+				    Typed

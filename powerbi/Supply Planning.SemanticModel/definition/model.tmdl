@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Item", "Supplier", "Work Centre", "Week", "Month", "Sales History", "Consensus Forecast", "Forecast Holdout", "Forecast Accuracy", "Forecast Value Add", "MPS", "MRP", "Planned Orders", "Exceptions", "Pegging", "Capacity", "PO Actions", "KPI"]
+
+ref table Item
+ref table Supplier
+ref table 'Work Centre'
+ref table Week
+ref table Month
+ref table 'Sales History'
+ref table 'Consensus Forecast'
+ref table 'Forecast Holdout'
+ref table 'Forecast Accuracy'
+ref table 'Forecast Value Add'
+ref table MPS
+ref table MRP
+ref table 'Planned Orders'
+ref table Exceptions
+ref table Pegging
+ref table Capacity
+ref table 'PO Actions'
+ref table KPI
+
+ref cultureInfo en-US
+
