@@ -24,6 +24,8 @@ table MPS
 		summarizeBy: none
 		sourceColumn: week start
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column fence
 		dataType: string
 		lineageTag: 4b5e659a-8e7e-45d7-bbfc-a7ad11515794
@@ -129,3 +131,6 @@ table MPS
 				    Typed = Table.TransformColumnTypes(Blanks, {{"item code", type text}, {"week", Int64.Type}, {"week start", type date}, {"fence", type text}, {"forecast qty", type number}, {"customer orders", type number}, {"demand qty", type number}, {"scheduled receipt", type number}, {"projected before mps", type number}, {"mps receipt", type number}, {"projected available", type number}, {"safety stock", Int64.Type}, {"below safety stock", type logical}, {"stock out", type logical}, {"mps release", type number}, {"atp", type number}, {"mps value", type number}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

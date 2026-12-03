@@ -68,3 +68,6 @@ table 'Work Centre'
 				    Typed = Table.TransformColumnTypes(Blanks, {{"work centre", type text}, {"work centre name", type text}, {"wc type", type text}, {"nominal units per min", type number}, {"oee", type number}, {"batch size kg", type number}, {"hours per batch", type number}, {"setup hours per order", type number}, {"hours per week", type number}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

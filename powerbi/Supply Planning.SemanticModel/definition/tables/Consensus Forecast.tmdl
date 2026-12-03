@@ -17,6 +17,8 @@ table 'Consensus Forecast'
 		summarizeBy: none
 		sourceColumn: month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'stat method'
 		dataType: string
 		lineageTag: bc8b1b0e-26d4-4b74-9b7f-b7bd025265cc
@@ -67,3 +69,6 @@ table 'Consensus Forecast'
 				    Typed = Table.TransformColumnTypes(Renamed, {{"item code", type text}, {"month", type date}, {"stat method", type text}, {"stat forecast", Int64.Type}, {"override pct", type number}, {"reason code", type text}, {"consensus forecast", Int64.Type}, {"consensus value", type number}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

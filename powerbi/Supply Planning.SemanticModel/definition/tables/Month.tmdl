@@ -9,25 +9,31 @@ table Month
 		summarizeBy: none
 		sourceColumn: month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'month label'
 		dataType: string
 		lineageTag: 869176b1-7773-4709-aec6-35c74dc62593
 		summarizeBy: none
-		sortByColumn: 'month sort'
 		sourceColumn: month label
+		sortByColumn: 'month sort'
 
 	column 'month sort'
 		dataType: int64
 		isHidden
 		lineageTag: 16a53d12-ede7-40dd-99c5-9c8e964de2ff
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: month sort
+
+		annotation SummarizationSetBy = Automatic
 
 	column year
 		dataType: int64
 		lineageTag: b7e7f8ab-447c-42b0-8ca0-618fa6263fe8
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
 
 	column phase
 		dataType: string
@@ -45,3 +51,6 @@ table Month
 				    Typed = Table.TransformColumnTypes(Renamed, {{"month", type date}, {"month label", type text}, {"month sort", Int64.Type}, {"year", Int64.Type}, {"phase", type text}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

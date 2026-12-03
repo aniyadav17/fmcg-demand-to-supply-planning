@@ -26,7 +26,8 @@ DATA = ROOT / "data"
 PROJECT = "Supply Planning"
 
 NUM, NUM1, PCT, PCT0 = "#,##0", "#,##0.0", "0.0%", "0%"
-LAKH = '"\u20b9 "#,##0.0" L"'
+# TMDL reads a value that starts with a quote as one quoted string, so the format starts with the symbol
+LAKH = '\u20b9#,##0.0" L"'
 SUB = "Kestrel Consumer Products (fictional)  |  Plan run 04-Jan-2027  |  26 weekly buckets  |  values in \u20b9 lakh"
 
 DATE_COLS = {"week_start", "week_end", "month", "snapshot_date", "due_date", "order_date"}

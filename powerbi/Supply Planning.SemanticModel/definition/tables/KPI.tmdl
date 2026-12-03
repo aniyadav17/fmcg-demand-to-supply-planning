@@ -26,7 +26,7 @@ table KPI
 
 	/// Jan-Jun 2027 consensus forecast at distributor price.
 	measure 'Consensus Forecast H1 (L)' = DIVIDE(CALCULATE(SUM('Consensus Forecast'[consensus value]), 'Consensus Forecast'[month] < DATE(2027, 7, 1)), 100000)
-		formatString: "₹ "#,##0.0" L"
+		formatString: ₹#,##0.0" L"
 		displayFolder: 1. Forecast
 		lineageTag: 5ee113f9-7923-4ed3-b0fa-b1dfd8c0f50b
 
@@ -121,7 +121,7 @@ table KPI
 
 	/// MPS receipts at standard cost.
 	measure 'MPS Value (L)' = DIVIDE(SUM(MPS[mps value]), 100000)
-		formatString: "₹ "#,##0.0" L"
+		formatString: ₹#,##0.0" L"
 		displayFolder: 2. MPS
 		lineageTag: 5421d061-1871-4f6d-83e4-f0fbd91300cb
 
@@ -194,7 +194,7 @@ table KPI
 		lineageTag: f2e1f899-8bde-418f-b2b9-dee14cbeae5d
 
 	measure 'Planned Purchase Value (L)' = DIVIDE(CALCULATE(SUM('Planned Orders'[value]), 'Planned Orders'[order type] = "Purchase"), 100000)
-		formatString: "₹ "#,##0.0" L"
+		formatString: ₹#,##0.0" L"
 		displayFolder: 3. MRP
 		lineageTag: e7828c54-c414-4103-9d55-26f60c507838
 
@@ -204,7 +204,7 @@ table KPI
 		lineageTag: 503cbffa-6af2-4d48-a374-6e4256849e5b
 
 	measure 'Planned Order Value (L)' = DIVIDE(SUM('Planned Orders'[value]), 100000)
-		formatString: "₹ "#,##0.0" L"
+		formatString: ₹#,##0.0" L"
 		displayFolder: 3. MRP
 		lineageTag: 24d30069-fd54-47bc-9273-a34786740dde
 
@@ -280,7 +280,7 @@ table KPI
 		lineageTag: afb66190-60cb-4f1e-8fe9-1684d099652f
 
 	measure 'Exception Value (L)' = DIVIDE(SUM(Exceptions[value]), 100000)
-		formatString: "₹ "#,##0.0" L"
+		formatString: ₹#,##0.0" L"
 		displayFolder: 5. Exceptions
 		lineageTag: 24face2d-0763-4b45-8b13-f277e3a9f96e
 
@@ -314,5 +314,5 @@ table KPI
 
 	partition KPI = calculated
 		mode: import
-		source =
-				ROW("KPI", BLANK())
+		source = ROW("KPI", BLANK())
+

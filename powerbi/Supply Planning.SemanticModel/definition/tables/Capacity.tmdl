@@ -24,6 +24,8 @@ table Capacity
 		summarizeBy: none
 		sourceColumn: week start
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'load hours'
 		dataType: double
 		formatString: #,##0.0
@@ -67,3 +69,6 @@ table Capacity
 				    Typed = Table.TransformColumnTypes(Renamed, {{"work centre", type text}, {"week", Int64.Type}, {"week start", type date}, {"load hours", type number}, {"available hours", type number}, {"load pct", type number}, {"status", type text}, {"capacity note", type text}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

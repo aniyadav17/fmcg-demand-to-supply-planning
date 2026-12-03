@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slc_fg",
   "position": {
     "x": 1600,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Item.item name",
-              "nativeQueryRef": "item name"
+              "nativeQueryRef": "item name",
+              "active": true
             }
           ]
         }
@@ -54,13 +55,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
                 }
               }
             },

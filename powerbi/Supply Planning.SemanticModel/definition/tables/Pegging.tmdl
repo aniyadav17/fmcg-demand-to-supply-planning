@@ -69,3 +69,6 @@ table Pegging
 				    Typed = Table.TransformColumnTypes(Renamed, {{"component", type text}, {"component type", type text}, {"req week", Int64.Type}, {"parent item", type text}, {"parent order id", type text}, {"fg item", type text}, {"fg due week", Int64.Type}, {"req qty", type number}, {"fg item name", type text}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

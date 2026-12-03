@@ -66,3 +66,6 @@ table 'Forecast Accuracy'
 				    Typed = Table.TransformColumnTypes(Renamed, {{"item code", type text}, {"method", type text}, {"wape", type number}, {"mape", type number}, {"bias pct", type number}, {"holdout actual", type number}, {"holdout forecast", type number}, {"selected", type logical}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

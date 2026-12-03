@@ -10,7 +10,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["Item", "Supplier", "Work Centre", "Week", "Month", "Sales History", "Consensus Forecast", "Forecast Holdout", "Forecast Accuracy", "Forecast Value Add", "MPS", "MRP", "Planned Orders", "Exceptions", "Pegging", "Capacity", "PO Actions", "KPI"]
+annotation PBI_QueryOrder = ["Item","Supplier","Work Centre","Week","Month","Sales History","Consensus Forecast","Forecast Holdout","Forecast Accuracy","Forecast Value Add","MPS","MRP","Planned Orders","Exceptions","Pegging","Capacity","PO Actions","DataFolder"]
 
 ref table Item
 ref table Supplier

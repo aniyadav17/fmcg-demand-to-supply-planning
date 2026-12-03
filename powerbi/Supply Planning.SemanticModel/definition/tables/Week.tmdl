@@ -12,8 +12,8 @@ table Week
 		dataType: string
 		lineageTag: a8b19bbb-3e59-4445-9a77-b946a04fcc58
 		summarizeBy: none
-		sortByColumn: week
 		sourceColumn: week label
+		sortByColumn: week
 
 	column 'week start'
 		dataType: dateTime
@@ -22,12 +22,16 @@ table Week
 		summarizeBy: none
 		sourceColumn: week start
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'week end'
 		dataType: dateTime
 		formatString: dd-MMM-yyyy
 		lineageTag: 104c8bc1-14c6-4713-98b6-421ce51c43ce
 		summarizeBy: none
 		sourceColumn: week end
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column month
 		dataType: dateTime
@@ -36,6 +40,8 @@ table Week
 		lineageTag: 539743c9-3257-4d29-83b8-2b29ee9feb5f
 		summarizeBy: none
 		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'fiscal year'
 		dataType: string
@@ -49,6 +55,14 @@ table Week
 		summarizeBy: none
 		sourceColumn: fence
 
+	column 'month label'
+		dataType: string
+		lineageTag: b6bb7d52-c5ce-45cf-88d3-fb102210956e
+		summarizeBy: none
+		sourceColumn: month label
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Week = m
 		mode: import
 		source =
@@ -59,3 +73,6 @@ table Week
 				    Typed = Table.TransformColumnTypes(Renamed, {{"week", Int64.Type}, {"week label", type text}, {"week start", type date}, {"week end", type date}, {"month", type date}, {"fiscal year", type text}, {"fence", type text}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

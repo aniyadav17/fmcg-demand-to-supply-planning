@@ -17,6 +17,8 @@ table 'Forecast Holdout'
 		summarizeBy: none
 		sourceColumn: month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column method
 		dataType: string
 		lineageTag: 1c9c99a3-2e1f-419d-bf8f-727611814239
@@ -60,3 +62,6 @@ table 'Forecast Holdout'
 				    Typed = Table.TransformColumnTypes(Blanks, {{"item code", type text}, {"month", type date}, {"method", type text}, {"forecast qty", Int64.Type}, {"actual qty", type number}, {"phase", type text}, {"selected", type logical}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -62,3 +62,6 @@ table Supplier
 				    Typed = Table.TransformColumnTypes(Renamed, {{"supplier code", type text}, {"supplier name", type text}, {"city", type text}, {"country", type text}, {"lead time weeks", Int64.Type}, {"on time pct", type number}, {"in full pct", type number}, {"import flag", type logical}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

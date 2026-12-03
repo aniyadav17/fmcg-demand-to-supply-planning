@@ -61,6 +61,12 @@ def main() -> int:
     model, report = PBI / f"{PROJECT}.SemanticModel", PBI / f"{PROJECT}.Report"
     tables, rels = read_model(model)
 
+    # a TMDL value that starts with a quote must be one fully quoted string ("" inside for a literal quote)
+    for tname, t in tables.items():
+        for value in re.findall(r"^\t+formatString: (.*)$", t["dax"], re.M):
+            if value.startswith('"') and not re.fullmatch(r'"(?:[^"]|"")*"', value):
+                errors.append(f"[tmdl]   {tname}: formatString {value} starts with a quote but is not one escaped string")
+
     for tname, t in tables.items():
         if not t["file"]:
             continue

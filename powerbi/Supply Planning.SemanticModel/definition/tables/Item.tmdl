@@ -184,3 +184,6 @@ table Item
 				    Typed = Table.TransformColumnTypes(Blanks, {{"item code", type text}, {"item name", type text}, {"item type", type text}, {"category", type text}, {"sub type", type text}, {"status", type text}, {"uom", type text}, {"make buy", type text}, {"supplier code", type text}, {"work centre", type text}, {"low level code", Int64.Type}, {"abc class", type text}, {"lead time weeks", Int64.Type}, {"lot rule", type text}, {"lot qty", type number}, {"moq", type number}, {"order multiple", type number}, {"poq weeks", type number}, {"safety stock weeks", type number}, {"safety stock qty", type number}, {"yield pct", type number}, {"std cost", type number}, {"unit price", type number}, {"pack size", type number}, {"pack uom", type text}, {"units per shipper", type number}, {"launch month", type text}, {"avg weekly usage est", type number}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -32,8 +32,8 @@ table Exceptions
 		dataType: string
 		lineageTag: a1b4cd48-35dd-41bc-b313-6fcbae12c8c3
 		summarizeBy: none
-		sortByColumn: 'severity rank'
 		sourceColumn: severity
+		sortByColumn: 'severity rank'
 
 	column qty
 		dataType: double
@@ -91,3 +91,6 @@ table Exceptions
 				    Typed = Table.TransformColumnTypes(Blanks, {{"exception id", type text}, {"item code", type text}, {"week", Int64.Type}, {"exception type", type text}, {"severity", type text}, {"qty", type number}, {"message", type text}, {"ref", type text}, {"value", type number}, {"item type", type text}, {"severity rank", Int64.Type}, {"object name", type text}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

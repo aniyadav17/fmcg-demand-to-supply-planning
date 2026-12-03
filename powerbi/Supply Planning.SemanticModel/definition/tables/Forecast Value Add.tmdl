@@ -66,3 +66,6 @@ table 'Forecast Value Add'
 				    Typed = Table.TransformColumnTypes(Renamed, {{"item code", type text}, {"stat method", type text}, {"stat wape", type number}, {"consensus wape", type number}, {"fva pts", type number}, {"stat bias pct", type number}, {"consensus bias pct", type number}, {"reason code", type text}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

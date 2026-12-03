@@ -83,3 +83,6 @@ table 'Planned Orders'
 				    Typed = Table.TransformColumnTypes(Renamed, {{"order id", type text}, {"item code", type text}, {"order type", type text}, {"supplier code", type text}, {"work centre", type text}, {"qty", type number}, {"release week", Int64.Type}, {"due week", Int64.Type}, {"past due release", type logical}, {"release week clamped", Int64.Type}, {"value", type number}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

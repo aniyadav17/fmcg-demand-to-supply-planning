@@ -24,6 +24,8 @@ table MRP
 		summarizeBy: none
 		sourceColumn: week start
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'gross requirement'
 		dataType: double
 		formatString: #,##0.0
@@ -111,3 +113,6 @@ table MRP
 				    Typed = Table.TransformColumnTypes(Renamed, {{"item code", type text}, {"week", Int64.Type}, {"week start", type date}, {"gross requirement", type number}, {"scheduled receipt", type number}, {"scheduled receipt original", type number}, {"net requirement", type number}, {"planned receipt", type number}, {"planned release", type number}, {"past due release", type number}, {"projected balance", type number}, {"projected as is", type number}, {"safety stock", type number}, {"on hand start", type number}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

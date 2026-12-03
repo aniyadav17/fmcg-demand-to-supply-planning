@@ -70,3 +70,6 @@ table 'PO Actions'
 				    Typed = Table.TransformColumnTypes(Blanks, {{"po number", type text}, {"item code", type text}, {"supplier code", type text}, {"qty", type number}, {"original due week", Int64.Type}, {"current due week", Int64.Type}, {"suggested week", type number}, {"action", type text}, {"note", type text}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+

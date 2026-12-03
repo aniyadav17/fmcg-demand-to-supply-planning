@@ -10,6 +10,8 @@ table 'Sales History'
 		summarizeBy: none
 		sourceColumn: month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'item code'
 		dataType: string
 		isHidden
@@ -47,3 +49,6 @@ table 'Sales History'
 				    Typed = Table.TransformColumnTypes(Renamed, {{"month", type date}, {"item code", type text}, {"region", type text}, {"qty", Int64.Type}, {"net value", Int64.Type}}, "en-US")
 				in
 				    Typed
+
+	annotation PBI_ResultType = Table
+
