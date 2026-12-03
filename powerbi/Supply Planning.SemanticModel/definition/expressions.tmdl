@@ -1,6 +1,6 @@
 /// Folder holding the CSV extracts produced by data/generate_data.py.
 /// Set this once per machine: Home > Transform data > Edit parameters.
-expression DataFolder = "C:\Users\Anil Yadav\Desktop\MY DOC\PORTFOLIO & RESUME\fmcg-demand-to-supply-planning\data\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+expression DataFolder = "C:\fmcg-demand-to-supply-planning\data\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
 	lineageTag: d8cc3bf5-d9e9-4794-87dd-4a3ae1af03f9
 
 	annotation PBI_ResultType = Text

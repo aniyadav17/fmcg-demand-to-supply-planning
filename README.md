@@ -110,7 +110,9 @@ week 12, F2 maintenance in week 13).
 | Pegging | Which finished goods and MPS weeks a component feeds |
 | Supplier PO Plan | Planned purchase orders by supplier and week, open POs to reschedule |
 
-The model has 18 tables, 23 single-direction relationships and 58 DAX measures in a KPI table.
+The model has 18 tables, 24 single-direction relationships and 58 DAX measures in a KPI table.
+Week links to Month on the month label, so a month slicer also filters the weekly MPS, MRP and
+capacity pages.
 It is generated from code (`tools/build_powerbi.py`, TMDL + PBIR), not hand-clicked.
 
 ## Excel workbook — `excel/MRP_Walkthrough.xlsx`
@@ -132,12 +134,14 @@ python -m pytest -q                   # 19 checks on the data and the planning l
 python excel/build_mrp_workbook.py    # Excel walkthrough
 python tools/build_powerbi.py         # Power BI project
 python tools/validate_pbip.py         # model vs CSV, fields, DAX references, relationship keys
+python tools/sanitise_paths.py        # reset the local DataFolder path before committing
 ```
 
 **Open the report:** open `powerbi/Supply Planning.pbip` in Power BI Desktop (with the Power BI
 Project (.pbip) preview feature on), go to *Home → Transform data → Edit parameters*, set
 `DataFolder` to your own `...\fmcg-demand-to-supply-planning\data\` (with the trailing
-backslash) and click *Refresh*.
+backslash) and click *Refresh*. Power BI saves that folder into the model, so run
+`python tools/sanitise_paths.py` before each commit to put the neutral placeholder back.
 
 ## Tests
 

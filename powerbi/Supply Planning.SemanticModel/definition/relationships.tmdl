@@ -90,7 +90,7 @@ relationship PO_Actions_supplier_code_Supplier_supplier_code
 	fromColumn: 'PO Actions'.'supplier code'
 	toColumn: Supplier.'supplier code'
 
-relationship AutoDetected_a4d7cebb-2bbf-4352-a47a-6733146419d1
+relationship Week_month_label_Month_month_label
 	fromColumn: Week.'month label'
 	toColumn: Month.'month label'
 

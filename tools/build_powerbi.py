@@ -76,8 +76,9 @@ def model():
     wc = auto_table("Work Centre", "master\\work_centres.csv", "Mixing vessels and filling lines.",
                     no_sum=("nominal_units_per_min", "oee", "batch_size_kg", "hours_per_batch", "setup_hours_per_order",
                             "hours_per_week"), fmt={"oee": PCT0})
-    week = auto_table("Week", "output\\dim_week.csv", "The 26 planning weeks (Monday start) with time fence.",
-                      sort={"week_label": "week"}, hidden=("month",), drop=("month_label",))
+    # Week links to Month on month label, so a month slicer also filters the weekly MPS, MRP and capacity pages
+    week = auto_table("Week", "output\\dim_week.csv", "The 26 planning weeks (Monday start) with time fence and month.",
+                      sort={"week_label": "week"}, hidden=("month",))
     month = auto_table("Month", "output\\dim_month.csv", "Months Jan-2024 to Jul-2027 (history and plan).",
                        sort={"month_label": "month_sort"}, hidden=("month_sort",))
     hist = auto_table("Sales History", "input\\sales_history.csv", "Monthly sales by finished good and region, 2024-2026.",
@@ -210,6 +211,7 @@ def model():
         ("Exceptions", "item code", "Item", "item code"), ("Exceptions", "week", "Week", "week"),
         ("Pegging", "component", "Item", "item code"), ("Pegging", "req week", "Week", "week"),
         ("Capacity", "work centre", "Work Centre", "work centre"), ("Capacity", "week", "Week", "week"),
+        ("Week", "month label", "Month", "month label"),
         ("PO Actions", "item code", "Item", "item code"), ("PO Actions", "supplier code", "Supplier", "supplier code"),
     ]
     return tables, rels
